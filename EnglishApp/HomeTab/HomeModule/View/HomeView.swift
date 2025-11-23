@@ -51,6 +51,8 @@ struct HomeView: View {
                                 .buttonStyle(.plain)
                             }
                         }
+                    } else if let errorMessage = homeVM.errorMessage {
+                        Text(errorMessage)
                     }
                 }
                 .task {

@@ -12,7 +12,7 @@ final class NetworkManager {
     
     static let shared = NetworkManager()
     
-    private let baseURL = "https://2f6e-194-99-105-90.ngrok-free.app"
+    private let baseURL = "https://speech-processing-service-production.up.railway.app"
     
     private init() {}
     
@@ -58,6 +58,31 @@ final class NetworkManager {
                     continuation.resume()
                 } else {
                     let error = NSError(domain: "UploadError", code: response.response?.statusCode ?? 500, userInfo: nil)
+                    continuation.resume(throwing: error)
+                }
+            }
+        }
+    }
+    
+    func uploadWordsGroup(name: String, imageData: Data) async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            AF.upload(multipartFormData: { multipartFormData in
+                multipartFormData.append(Data(name.utf8), withName: "name")
+                multipartFormData.append(imageData, withName: "image", fileName: "\(name).png", mimeType: "image/png")
+            }, to: "\(baseURL)/collections", method: .post)
+            .uploadProgress { progress in
+                let progressPercentage = progress.fractionCompleted * 100
+                print(String(format: "Group Upload Progress: %.2f%%", progressPercentage))
+            }
+            .response { response in
+                if let error = response.error {
+                    print("Group upload error: \(error.localizedDescription)")
+                    continuation.resume(throwing: error)
+                } else if let statusCode = response.response?.statusCode, (200...299).contains(statusCode) {
+                    print("Group uploaded successfully.")
+                    continuation.resume()
+                } else {
+                    let error = NSError(domain: "GroupUploadError", code: response.response?.statusCode ?? 500, userInfo: nil)
                     continuation.resume(throwing: error)
                 }
             }
