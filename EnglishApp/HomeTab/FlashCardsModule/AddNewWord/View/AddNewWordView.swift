@@ -1,0 +1,106 @@
+//
+//  AddNewWordView.swift
+//  EnglishApp
+//
+//  Created by Claude on 15/11/2025.
+//
+
+import SwiftUI
+
+struct AddNewWordView: View {
+    @EnvironmentObject var coordinator: HomeCoordinator
+    @StateObject private var viewModel: AddWordViewModel
+    
+    init(groupID: UUID) {
+        _viewModel = StateObject(wrappedValue: AddWordViewModel(groupID: groupID))
+    }
+
+    var body: some View {
+        ZStack {
+            Rectangle()
+                .fill(.appBackground)
+                .ignoresSafeArea()
+
+            ScrollView {
+                VStack(spacing: 20) {
+                    // Word field
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Word")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+
+                        TextField("Enter new word", text: $viewModel.word)
+                            .textFieldStyle(.roundedBorder)
+                    }
+
+                    // Translation field
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Translation")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+
+                        TextField("Enter translation", text: $viewModel.translation)
+                            .textFieldStyle(.roundedBorder)
+                    }
+
+                    // Example sentence field
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Example sentence")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+
+                        TextField("Write an example sentence", text: $viewModel.exampleSentence, axis: .vertical)
+                            .textFieldStyle(.roundedBorder)
+                            .lineLimit(3...6)
+                    }
+
+                    // Add button
+                    Button {
+                        saveWord()
+                    } label: {
+                        Text("Add to My Words")
+                            .foregroundStyle(.white)
+                            .font(.headline)
+                            .padding()
+                            .frame(maxWidth: .infinity)
+                            .background(viewModel.isValid ? Color.darkBlue : Color.gray)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                    .disabled(!viewModel.isValid)
+                    .padding(.top)
+                }
+                .padding()
+            }
+        }
+        .navigationBarBackButtonHidden()
+        .navigationTitle("New Word")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Save") {
+                    saveWord()
+                }
+                .foregroundStyle(.darkBlue)
+                .disabled(!viewModel.isValid)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                BackButtonToolbar()
+            }
+        }
+    }
+
+    private func saveWord() {
+        guard viewModel.isValid else { return }
+        viewModel.saveCard()
+        coordinator.pop()
+    }
+}
+
+#Preview {
+    NavigationStack {
+        AddNewWordView()
+            .environmentObject(HomeCoordinator())
+    }
+}

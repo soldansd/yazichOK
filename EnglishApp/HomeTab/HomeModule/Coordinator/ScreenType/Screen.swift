@@ -18,4 +18,5 @@ enum Screen: Hashable {
     case addNewWord
     case addNewWordsGroup
     case memoriseWords(groupID: UUID)
+    case flashcardsCollectionScreen(groupID: UUID)
 }

@@ -109,6 +109,10 @@ struct HomeView: View {
                 case .memoriseWords(let groupID):
                     MemoriseWordsView(groupID: groupID)
                         .environmentObject(homeCoordinator)
+                    
+                case .flashcardsCollectionScreen(groupID: let groupID):
+                    FlashcardsCollectionScreen(groupID: groupID)
+                        .environmentObject(homeCoordinator)
                 }
             }
         }

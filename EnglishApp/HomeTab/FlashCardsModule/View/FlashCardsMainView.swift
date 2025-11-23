@@ -72,7 +72,7 @@ struct FlashCardsMainView: View {
                 ForEach(viewModel.groups) { group in
                     WordGroupCardView(group: group)
                         .onTapGesture {
-                            coordinator.push(.memoriseWords(groupID: group.id))
+                            coordinator.push(.flashcardsCollectionScreen(groupID: group.id))
                         }
                         .contextMenu {
                             Button(role: .destructive) {

@@ -123,6 +123,13 @@ final class NetworkManager {
         return collectionsResponse.data.collections
     }
     
+    func fetchCollectionDetail(id: UUID) async throws -> FlashcardsCollectionDetailDTO.CollectionData {
+        let url = "\(baseURL)/collections/\(id.uuidString)"
+        let response = await AF.request(url).serializingData().response
+        let collectionResponse = try await decodeResponse(response, successType: FlashcardsCollectionDetailDTO.self)
+        return collectionResponse.data.collection
+    }
+    
     func deleteGroup(id: UUID) async throws {
         let url = "\(baseURL)/collections/\(id.uuidString)"
         let response = await AF.request(url, method: .delete).serializingData().response
