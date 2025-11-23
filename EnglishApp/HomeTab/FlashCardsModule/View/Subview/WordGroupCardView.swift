@@ -40,6 +40,17 @@ struct WordGroupCardView: View {
 }
 
 #Preview {
-    WordGroupCardView(group: WordGroup(name: "Travel"), cardCount: 15)
-        .padding()
+    WordGroupCardView(
+        group: WordGroup(
+            id: UUID(),
+            name: "Travel",
+            createdAt: "2025-11-15T00:00:00Z",
+            currentStreakDays: 5,
+            imageUrl: "https://example.com/image.png",
+            learnedWords: 8,
+            totalWords: 15
+        ),
+        cardCount: 12
+    )
+    .padding()
 }

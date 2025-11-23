@@ -18,7 +18,22 @@ struct FlashCardsMainView: View {
                 .ignoresSafeArea()
 
             VStack {
-                if viewModel.groups.isEmpty {
+                if viewModel.isLoading {
+                    ProgressView("Loading groups...")
+                        .padding()
+                } else if let error = viewModel.errorMessage {
+                    VStack(spacing: 10) {
+                        Text("Failed to load groups")
+                            .foregroundStyle(.red)
+                        Text(error)
+                            .foregroundStyle(.secondary)
+                        Button("Retry") {
+                            viewModel.loadGroups()
+                        }
+                        .padding(.top, 8)
+                    }
+                    .padding()
+                } else if viewModel.groups.isEmpty {
                     emptyState
                 } else {
                     groupsList
@@ -72,7 +87,7 @@ struct FlashCardsMainView: View {
         ScrollView {
             LazyVStack(spacing: 12) {
                 ForEach(viewModel.groups) { group in
-                    WordGroupCardView(group: group, cardCount: viewModel.getCardCount(for: group.id))
+                    WordGroupCardView(group: group, cardCount: group.totalWords)
                         .onTapGesture {
                             coordinator.push(.memoriseWords(groupID: group.id))
                         }

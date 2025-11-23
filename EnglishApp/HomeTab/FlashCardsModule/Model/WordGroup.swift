@@ -9,12 +9,20 @@ import Foundation
 
 struct WordGroup: Identifiable, Codable, Hashable {
     let id: UUID
-    var name: String
-    var createdDate: Date
+    let name: String
+    let createdAt: String
+    let currentStreakDays: Int
+    let imageUrl: String
+    let learnedWords: Int
+    let totalWords: Int
 
-    init(id: UUID = UUID(), name: String, createdDate: Date = Date()) {
-        self.id = id
-        self.name = name
-        self.createdDate = createdDate
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case createdAt = "created_at"
+        case currentStreakDays = "current_streak_days"
+        case imageUrl = "image_url"
+        case learnedWords = "learned_words"
+        case totalWords = "total_words"
     }
 }

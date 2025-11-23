@@ -102,9 +102,33 @@ final class FlashCardStorage: ObservableObject {
     // MARK: - Mock Data
 
     private func setupMockData() {
-        let travelGroup = WordGroup(name: "Travel")
-        let educationGroup = WordGroup(name: "Education")
-        let cafeGroup = WordGroup(name: "Cafe")
+        let travelGroup = WordGroup(
+            id: UUID(),
+            name: "Travel",
+            createdAt: "2025-11-15T00:00:00Z",
+            currentStreakDays: 5,
+            imageUrl: "https://example.com/image-travel.png",
+            learnedWords: 8,
+            totalWords: 15
+        )
+        let educationGroup = WordGroup(
+            id: UUID(),
+            name: "Education",
+            createdAt: "2025-11-12T00:00:00Z",
+            currentStreakDays: 2,
+            imageUrl: "https://example.com/image-education.png",
+            learnedWords: 5,
+            totalWords: 12
+        )
+        let cafeGroup = WordGroup(
+            id: UUID(),
+            name: "Cafe",
+            createdAt: "2025-11-10T00:00:00Z",
+            currentStreakDays: 9,
+            imageUrl: "https://example.com/image-cafe.png",
+            learnedWords: 12,
+            totalWords: 20
+        )
 
         groups = [travelGroup, educationGroup, cafeGroup]
         saveGroups()

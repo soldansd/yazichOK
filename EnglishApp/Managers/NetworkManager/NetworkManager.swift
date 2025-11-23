@@ -110,6 +110,19 @@ final class NetworkManager {
         return articleResponse.data.article
     }
     
+    func getGroups() async throws -> [WordGroup] {
+        let response = await AF.request("\(baseURL)/collections").serializingData().response
+
+        struct CollectionsResponse: Decodable {
+            let data: CollectionsData
+            struct CollectionsData: Decodable {
+                let collections: [WordGroup]
+            }
+        }
+        let collectionsResponse = try await decodeResponse(response, successType: CollectionsResponse.self)
+        return collectionsResponse.data.collections
+    }
+    
     private func decodeResponse<T: Decodable>(
         _ response: DataResponse<Data, AFError>,
         successType: T.Type

@@ -10,24 +10,31 @@ import SwiftUI
 
 class FlashCardsViewModel: ObservableObject {
     @Published var groups: [WordGroup] = []
-    @Published var showingAddGroup = false
-
-    private let storage = FlashCardStorage.shared
-
-    init() {
-        loadGroups()
-    }
+    @Published var isLoading = false
+    @Published var errorMessage: String?
 
     func loadGroups() {
-        groups = storage.groups
+        isLoading = true
+        errorMessage = nil
+        Task {
+            do {
+                let fetchedGroups = try await NetworkManager.shared.getGroups()
+                await MainActor.run {
+                    self.groups = fetchedGroups
+                    self.isLoading = false
+                }
+            } catch {
+                await MainActor.run {
+                    self.errorMessage = error.localizedDescription
+                    self.isLoading = false
+                }
+            }
+        }
     }
 
-    func getCardCount(for groupID: UUID) -> Int {
-        storage.getCards(for: groupID).count
-    }
-
+    // Placeholder for potential future API
     func deleteGroup(_ group: WordGroup) {
-        storage.deleteGroup(group.id)
-        loadGroups()
+        // Not implemented: Should call NetworkManager to delete group on server if required
+        // This function currently does nothing as server-side deletion is not specified yet
     }
 }
