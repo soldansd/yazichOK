@@ -123,6 +123,24 @@ final class NetworkManager {
         return collectionsResponse.data.collections
     }
     
+    func deleteGroup(id: UUID) async throws {
+        let url = "\(baseURL)/collections/\(id.uuidString)"
+        let response = await AF.request(url, method: .delete).serializingData().response
+
+        guard let statusCode = response.response?.statusCode else {
+            throw NetworkError.badServerResponse
+        }
+        if (200...299).contains(statusCode) {
+            // success, do nothing
+            return
+        } else if let data = response.data {
+            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
+            throw errorResponse?.error ?? NetworkError.badServerResponse
+        } else {
+            throw NetworkError.badServerResponse
+        }
+    }
+    
     private func decodeResponse<T: Decodable>(
         _ response: DataResponse<Data, AFError>,
         successType: T.Type

@@ -34,7 +34,21 @@ class FlashCardsViewModel: ObservableObject {
 
     // Placeholder for potential future API
     func deleteGroup(_ group: WordGroup) {
-        // Not implemented: Should call NetworkManager to delete group on server if required
-        // This function currently does nothing as server-side deletion is not specified yet
+        isLoading = true
+        errorMessage = nil
+        Task {
+            do {
+                try await NetworkManager.shared.deleteGroup(id: group.id)
+                await MainActor.run {
+                    self.groups.removeAll { $0.id == group.id }
+                    self.isLoading = false
+                }
+            } catch {
+                await MainActor.run {
+                    self.errorMessage = error.localizedDescription
+                    self.isLoading = false
+                }
+            }
+        }
     }
 }

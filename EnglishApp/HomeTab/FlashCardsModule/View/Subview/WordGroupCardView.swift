@@ -9,33 +9,69 @@ import SwiftUI
 
 struct WordGroupCardView: View {
     let group: WordGroup
-    let cardCount: Int
 
     var body: some View {
-        HStack {
-            Image(systemName: "folder.fill")
-                .font(.title)
-                .foregroundStyle(.darkPurple)
-                .frame(width: 50)
+        ZStack {
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.white)
+                .offset(x: -20, y: 12)
+                .rotationEffect(.degrees(-6))
+                .shadow(radius: 2)
+            
+            // Back shadow card layer
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.white)
+                .offset(x: -10, y: 6)
+                .rotationEffect(.degrees(-4))
+                .shadow(radius: 2)
 
-            VStack(alignment: .leading, spacing: 4) {
+            // Front card layer with main content
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.white)
+                .shadow(radius: 2)
+
+            VStack(spacing: 8) {
+                AsyncImage(url: URL(string: group.imageUrl)) { phase in
+                    switch phase {
+                    case .empty:
+                        ProgressView()
+                            .frame(width: 100, height: 100)
+                            .padding(.top, 10)
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 100, height: 100)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .padding(.top, 10)
+                    case .failure:
+                        Image(systemName: "folder.fill")
+                            .font(.system(size: 34, weight: .medium))
+                            .foregroundStyle(.gray)
+                            .frame(width: 100, height: 100)
+                            .background(
+                                Circle()
+                                    .fill(Color.secondary.opacity(0.15))
+                            )
+                            .padding(.top, 10)
+                    @unknown default:
+                        EmptyView()
+                    }
+                }
                 Text(group.name)
                     .font(.headline)
+                    .foregroundStyle(.primary)
                     .bold()
-
-                Text("\(cardCount) words")
-                    .font(.caption)
+                    .multilineTextAlignment(.center)
+                Text("\(group.totalWords) words")
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
-
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .foregroundStyle(.secondary)
+            .padding(4)
+            .padding(.bottom, 4)
         }
-        .padding()
-        .background(.pastelPurple.opacity(0.3))
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .shadow(color: Color.black.opacity(0.06), radius: 8, x: 0, y: 4)
     }
 }
 
@@ -49,8 +85,7 @@ struct WordGroupCardView: View {
             imageUrl: "https://example.com/image.png",
             learnedWords: 8,
             totalWords: 15
-        ),
-        cardCount: 12
+        )
     )
     .padding()
 }

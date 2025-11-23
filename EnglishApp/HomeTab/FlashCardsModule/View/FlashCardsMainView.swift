@@ -39,26 +39,6 @@ struct FlashCardsMainView: View {
                     groupsList
                 }
             }
-
-            // Floating action button for adding groups
-            VStack {
-                Spacer()
-                HStack {
-                    Spacer()
-                    Button {
-                        coordinator.push(.addNewWordsGroup)
-                    } label: {
-                        Image(systemName: "folder.badge.plus")
-                            .font(.title2)
-                            .foregroundStyle(.white)
-                            .padding()
-                            .background(.darkPurple)
-                            .clipShape(Circle())
-                            .shadow(radius: 4)
-                    }
-                    .padding()
-                }
-            }
         }
         .navigationBarBackButtonHidden()
         .navigationTitle("Flashcards")
@@ -66,7 +46,7 @@ struct FlashCardsMainView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    coordinator.push(.addNewWord)
+                    coordinator.push(.addNewWordsGroup)
                 } label: {
                     Image(systemName: "plus")
                         .foregroundStyle(.darkPurple)
@@ -85,9 +65,12 @@ struct FlashCardsMainView: View {
 
     private var groupsList: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVGrid(columns: [
+                GridItem(.flexible(), spacing: 40),
+                GridItem(.flexible(), spacing: 40)
+            ], spacing: 40) {
                 ForEach(viewModel.groups) { group in
-                    WordGroupCardView(group: group, cardCount: group.totalWords)
+                    WordGroupCardView(group: group)
                         .onTapGesture {
                             coordinator.push(.memoriseWords(groupID: group.id))
                         }
@@ -100,7 +83,8 @@ struct FlashCardsMainView: View {
                         }
                 }
             }
-            .padding()
+            .padding(.top)
+            .padding(.horizontal, 40)
             .padding(.bottom, 80) // Space for floating button
         }
     }

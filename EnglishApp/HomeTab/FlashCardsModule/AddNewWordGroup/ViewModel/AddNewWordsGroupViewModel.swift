@@ -36,7 +36,7 @@ final class AddNewWordsGroupViewModel: ObservableObject {
         let style = ImagePlaygroundStyle.animation
         let images = imageCreator.images(for: [.text(wordsGroup.name)], style: style, limit: 1)
         for try await image in images {
-            wordsGroup.image = UIImage(cgImage: image.cgImage).pngData()
+            wordsGroup.image = UIImage(cgImage: image.cgImage).jpegData(compressionQuality: 0.8)
         }
         isGeneratingImage = false
     }
