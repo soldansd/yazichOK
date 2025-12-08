@@ -148,6 +148,30 @@ final class NetworkManager {
         }
     }
     
+    func uploadWord(_ word: FlashCardWord, toGroup groupID: UUID) async throws {
+        guard let url = URL(string: "\(baseURL)/collections/\(groupID.uuidString)/words") else { return }
+        let data = try JSONEncoder().encode(word)
+        var request = URLRequest(url: url)
+        request.method = .post
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = data
+        let response = await AF.request(request).serializingData().response
+        if let statusCode = response.response?.statusCode, (200...299).contains(statusCode) {
+            return // Success
+        } else if let error = response.error {
+            throw error
+        } else {
+            throw NetworkError.badServerResponse
+        }
+    }
+    
+    func fetchReviewCollection(groupID: UUID) async throws -> ReviewCollectionResponse.DataResponse.Collection {
+        let url = "\(baseURL)/collections/\(groupID.uuidString)/review"
+        let response = await AF.request(url).serializingData().response
+        let model = try await decodeResponse(response, successType: ReviewCollectionResponse.self)
+        return model.data.collection
+    }
+    
     private func decodeResponse<T: Decodable>(
         _ response: DataResponse<Data, AFError>,
         successType: T.Type

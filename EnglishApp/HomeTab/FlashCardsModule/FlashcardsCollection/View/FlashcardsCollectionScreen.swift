@@ -62,6 +62,11 @@ struct FlashcardsCollectionScreen: View {
                                     .background(.white)
                                     .cornerRadius(10)
                                     .shadow(radius: 2, y: 1)
+                                    .onTapGesture {
+                                        if mode.title == "Memorise" {
+                                            coordinator.push(.memoriseWords(groupID: viewModel.groupID))
+                                        }
+                                    }
                                 }
                             }
                             .padding(.horizontal)
@@ -157,7 +162,7 @@ struct FlashcardsCollectionScreen: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Image(systemName: "plus")
                     .onTapGesture {
-                        coordinator.push(.addNewWord)
+                        coordinator.push(.addNewWord(groupID: viewModel.groupID))
                     }
             }
         }

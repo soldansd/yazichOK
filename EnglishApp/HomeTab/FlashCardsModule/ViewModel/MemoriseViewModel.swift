@@ -9,55 +9,82 @@ import Foundation
 import SwiftUI
 
 class MemoriseViewModel: ObservableObject {
-    @Published var session: ReviewSession?
+    @Published var reviewCollection: ReviewCollectionResponse.DataResponse.Collection?
+    @Published var words: [ReviewWord] = []
+    @Published var currentIndex: Int = 0
     @Published var showingStatistics = false
+    @Published var isLoading = false
 
-    private let storage = FlashCardStorage.shared
-    private let groupID: UUID
-
+    let groupID: UUID
+    private var startTime = Date()
+    @Published var elapsedTime: TimeInterval = 0
+    private var timer: Timer?
+    
     init(groupID: UUID) {
         self.groupID = groupID
-        startSession()
     }
 
-    func startSession() {
-        let cards = storage.getCards(for: groupID)
-        guard !cards.isEmpty else {
-            showingStatistics = true
-            return
+    @MainActor
+    func fetchWords() async {
+        isLoading = true
+        do {
+            let collection = try await NetworkManager.shared.fetchReviewCollection(groupID: groupID)
+            self.reviewCollection = collection
+            self.words = collection.review_words
+            self.currentIndex = 0
+            self.showingStatistics = words.isEmpty
+            self.startTime = Date()
+            self.startTimer()
+        } catch {
+            self.words = []
+            self.reviewCollection = nil
+            self.showingStatistics = true
         }
-        session = ReviewSession(groupID: groupID, cards: cards)
+        isLoading = false
     }
 
-    func flipCard() {
-        session?.flipCard()
+    var remainingCards: Int {
+        max(words.count - currentIndex, 0)
+    }
+    var currentCard: ReviewWord? {
+        guard words.indices.contains(currentIndex) else { return nil }
+        return words[currentIndex]
     }
 
     func markAsKnown() {
-        session?.markAsKnown()
-        checkSessionComplete()
+        advanceToNext()
     }
-
     func markAsUnknown() {
-        session?.markAsUnknown()
-        checkSessionComplete()
+        advanceToNext()
     }
-
-    private func checkSessionComplete() {
-        if session?.isComplete == true {
+    private func advanceToNext() {
+        if currentIndex + 1 >= words.count {
             showingStatistics = true
+            stopTimer()
+        } else {
+            currentIndex += 1
         }
     }
 
     func restartSession() {
+        currentIndex = 0
         showingStatistics = false
-        startSession()
+        startTime = Date()
+        startTimer()
     }
 
     var formattedTime: String {
-        guard let elapsed = session?.elapsedTime else { return "0:00" }
+        let elapsed = (showingStatistics ? elapsedTime : Date().timeIntervalSince(startTime))
         let minutes = Int(elapsed) / 60
         let seconds = Int(elapsed) % 60
         return String(format: "%d:%02d", minutes, seconds)
     }
+    private func startTimer() {
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            guard let self = self, !self.showingStatistics else { return }
+            self.elapsedTime = Date().timeIntervalSince(self.startTime)
+        }
+    }
+    private func stopTimer() { timer?.invalidate() }
 }

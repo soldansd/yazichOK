@@ -45,9 +45,22 @@ struct AddNewWordView: View {
 
                     // Example sentence field
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Example sentence")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                        HStack {
+                            Text("Example sentence")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            
+                            Spacer()
+                            
+                            Text("Generate suggestion")
+                                .gradientForeground(colors: [.purple, .pink, .blue])
+                                .onTapGesture {
+                                    Task {
+                                        try await viewModel.generateExampleSentence()
+                                    }
+                                }
+                        }
+
 
                         TextField("Write an example sentence", text: $viewModel.exampleSentence, axis: .vertical)
                             .textFieldStyle(.roundedBorder)
@@ -66,10 +79,19 @@ struct AddNewWordView: View {
                             .background(viewModel.isValid ? Color.darkBlue : Color.gray)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
-                    .disabled(!viewModel.isValid)
+                    .disabled(!viewModel.isValid || viewModel.isLoading)
                     .padding(.top)
                 }
                 .padding()
+            }
+            if viewModel.isLoading {
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+                ProgressView("Saving...")
+                    .padding()
+                    .background(Color.white)
+                    .cornerRadius(12)
+                    .shadow(radius: 10)
             }
         }
         .navigationBarBackButtonHidden()
@@ -81,7 +103,7 @@ struct AddNewWordView: View {
                     saveWord()
                 }
                 .foregroundStyle(.darkBlue)
-                .disabled(!viewModel.isValid)
+                .disabled(!viewModel.isValid || viewModel.isLoading)
             }
         }
         .toolbar {
@@ -100,7 +122,7 @@ struct AddNewWordView: View {
 
 #Preview {
     NavigationStack {
-        AddNewWordView()
+        AddNewWordView(groupID: UUID())
             .environmentObject(HomeCoordinator())
     }
 }

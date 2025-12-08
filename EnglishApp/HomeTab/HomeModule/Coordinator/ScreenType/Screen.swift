@@ -15,7 +15,7 @@ enum Screen: Hashable {
     case article(id: Int)
     case articleAnalisis(Article)
     case flashCards
-    case addNewWord
+    case addNewWord(groupID: UUID)
     case addNewWordsGroup
     case memoriseWords(groupID: UUID)
     case flashcardsCollectionScreen(groupID: UUID)

@@ -98,8 +98,8 @@ struct HomeView: View {
                     FlashCardsMainView()
                         .environmentObject(homeCoordinator)
 
-                case .addNewWord:
-                    AddNewWordView()
+                case .addNewWord(let groupID):
+                    AddNewWordView(groupID: groupID)
                         .environmentObject(homeCoordinator)
 
                 case .addNewWordsGroup:
