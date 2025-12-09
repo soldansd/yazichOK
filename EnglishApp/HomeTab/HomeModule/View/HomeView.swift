@@ -177,7 +177,7 @@ struct HomeView: View {
 
                     Spacer()
 
-                    Image(systemName: "gearshape.fill")
+                    Image(systemName: "book.pages.fill")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 20, height: 20)
