@@ -12,7 +12,7 @@ final class NetworkManager {
     
     static let shared = NetworkManager()
     
-    private let baseURL = "https://2f6e-194-99-105-90.ngrok-free.app"
+    private let baseURL = "https://speech-processing-service-production.up.railway.app"
     
     private init() {}
     

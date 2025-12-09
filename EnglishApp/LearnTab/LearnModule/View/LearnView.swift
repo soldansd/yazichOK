@@ -2,7 +2,7 @@
 //  LearnView.swift
 //  EnglishApp
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import SwiftUI
@@ -79,14 +79,6 @@ struct LearnView: View {
 
                         Divider()
                             .padding(.leading, 16)
-
-                        // AI Chat Assistance
-                        learnOptionRow(
-                            title: "AI Chat Assistance",
-                            action: {
-                                // Future: Navigate to AI chat
-                            }
-                        )
                     }
                     .background(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 0))

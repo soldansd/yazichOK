@@ -2,7 +2,7 @@
 //  ListeningPracticeView.swift
 //  EnglishApp
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import SwiftUI
@@ -52,16 +52,6 @@ struct ListeningPracticeView: View {
         }
         .navigationTitle("Listening Practice")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    // Future: Settings
-                } label: {
-                    Image(systemName: "gearshape.fill")
-                        .foregroundStyle(.darkBlue)
-                }
-            }
-        }
         .onDisappear {
             // Pause playback when leaving screen
             audioPlayer.pause()

@@ -2,7 +2,7 @@
 //  TabNavigationTests.swift
 //  EnglishAppTests
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import XCTest

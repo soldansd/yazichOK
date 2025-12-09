@@ -2,7 +2,7 @@
 //  AudioMaterial.swift
 //  EnglishApp
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import Foundation
@@ -90,7 +90,7 @@ extension AudioMaterial {
             filename: "travel_dialogue.mp3",
             duration: 180, // 3:00
             difficulty: .beginner,
-            isLocked: false,
+            isLocked: true,
             category: "Travel"
         ),
         AudioMaterial(
@@ -99,7 +99,7 @@ extension AudioMaterial {
             filename: "restaurant_ordering.mp3",
             duration: 150, // 2:30
             difficulty: .beginner,
-            isLocked: false,
+            isLocked: true,
             category: "Daily Life"
         ),
         AudioMaterial(
@@ -117,7 +117,7 @@ extension AudioMaterial {
             filename: "shopping_conversation.mp3",
             duration: 200, // 3:20
             difficulty: .beginner,
-            isLocked: false,
+            isLocked: true,
             category: "Shopping"
         ),
         AudioMaterial(
@@ -126,7 +126,7 @@ extension AudioMaterial {
             filename: "weather_report.mp3",
             duration: 90, // 1:30
             difficulty: .beginner,
-            isLocked: false,
+            isLocked: true,
             category: "News"
         ),
         AudioMaterial(

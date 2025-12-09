@@ -2,7 +2,7 @@
 //  MockAuthManager.swift
 //  EnglishApp
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import Foundation
@@ -179,8 +179,8 @@ final class MockAuthManager: ObservableObject {
 
     private func setupMockUsers() {
         // Create a test user
-        let testUser = User(fullName: "Test User", email: "test@example.com")
-        users["test@example.com"] = (password: "password123", user: testUser)
+        let testUser = User(fullName: "Test User", email: "test@test.com")
+        users["test@test.com"] = (password: "password123", user: testUser)
 
         let alexUser = User(fullName: "Alex Johnson", email: "alex@example.com")
         users["alex@example.com"] = (password: "alex123", user: alexUser)
