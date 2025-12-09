@@ -22,6 +22,7 @@ struct HomeView: View {
                 
                 VStack {
                     speachAssesment
+                        .padding(.top, 36)
 
                     flashcardsSection
 

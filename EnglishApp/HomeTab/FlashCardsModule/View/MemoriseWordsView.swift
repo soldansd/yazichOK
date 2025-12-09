@@ -2,7 +2,7 @@
 //  MemoriseWordsView.swift
 //  EnglishApp
 //
-//  Created by Claude on 15/11/2025.
+//  Created by Daniil Solovyev on 15/11/2025.
 //
 
 import SwiftUI
@@ -211,49 +211,15 @@ struct MemoriseWordsView: View {
     }
 
     private var statisticsView: some View {
-        VStack(spacing: 24) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(.darkGreen)
-            Text("Session Complete!")
-                .font(.title).bold()
-            HStack(spacing: 40) {
-                Label("\(correctCount)", systemImage: "checkmark.circle.fill").foregroundColor(.darkGreen).font(.title2)
-                Label("\(wrongCount)", systemImage: "xmark.circle.fill").foregroundColor(.darkRed).font(.title2)
-                Label("\(viewModel.words.count)", systemImage: "doc.on.doc").foregroundColor(.darkBlue).font(.title2)
+        TestSummaryView(
+            topicName: viewModel.reviewCollection?.name ?? "",
+            correctAnswers: correctCount,
+            incorrectAnswers: wrongCount,
+            totalQuestions: viewModel.reviewCollection?.total_words_for_review ?? correctCount + wrongCount,
+            onClose: {
+                coordinator.pop()
             }
-            VStack(spacing: 16) {
-                Text("Time: \(viewModel.formattedTime)")
-                    .font(.headline)
-                    .foregroundStyle(.secondary)
-            }
-            VStack(spacing: 12) {
-                Button {
-                    correctCount = 0; wrongCount = 0; viewModel.restartSession()
-                } label: {
-                    Text("Review Again")
-                        .foregroundStyle(.white)
-                        .font(.headline)
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(.darkBlue)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-                Button {
-                    coordinator.popToRoot()
-                } label: {
-                    Text("Back to Home")
-                        .foregroundStyle(.darkBlue)
-                        .font(.headline)
-                        .padding()
-                        .frame(maxWidth: .infinity)
-                        .background(.pastelBlue)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-            }
-            .padding(.horizontal)
-        }
-        .padding()
+        )
     }
 }
 
