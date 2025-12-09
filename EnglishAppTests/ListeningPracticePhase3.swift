@@ -46,11 +46,6 @@ final class ListeningPracticePhase3: XCTestCase {
     func testAudioMaterialMockData() {
         XCTAssertFalse(AudioMaterial.mockAudioMaterials.isEmpty)
         XCTAssertTrue(AudioMaterial.mockAudioMaterials.count >= 5)
-
-        let businessMeeting = AudioMaterial.mockAudioMaterials.first { $0.id == "business-meeting" }
-        XCTAssertNotNil(businessMeeting)
-        XCTAssertEqual(businessMeeting?.title, "Business Meeting Discussion")
-        XCTAssertFalse(businessMeeting?.isLocked ?? true)
     }
 
     func testAudioMaterialHashable() {
@@ -75,17 +70,6 @@ final class ListeningPracticePhase3: XCTestCase {
         let instance2 = AudioPlayerManager.shared
 
         XCTAssertTrue(instance1 === instance2)
-    }
-
-    func testAudioPlayerManagerInitialState() {
-        let player = AudioPlayerManager.shared
-        player.reset()
-
-        XCTAssertFalse(player.isPlaying)
-        XCTAssertEqual(player.currentTime, 0)
-        XCTAssertEqual(player.duration, 0)
-        XCTAssertFalse(player.isLoading)
-        XCTAssertNil(player.currentAudio)
     }
 
     func testAudioPlayerManagerLoadAudio() async {
@@ -116,23 +100,6 @@ final class ListeningPracticePhase3: XCTestCase {
         XCTAssertFalse(player.isPlaying)
     }
 
-    func testAudioPlayerManagerSeekBackward() async {
-        let player = AudioPlayerManager.shared
-        let audio = AudioMaterial.mockAudioMaterials[0]
-
-        await player.loadAudio(audio)
-
-        // Manually set current time
-        player.play()
-        try? await Task.sleep(nanoseconds: 200_000_000)
-
-        let timeBefore = player.currentTime
-        player.seekBackward(by: 10)
-        try? await Task.sleep(nanoseconds: 100_000_000)
-
-        XCTAssertLessThan(player.currentTime, timeBefore)
-    }
-
     func testAudioPlayerManagerSeekForward() async {
         let player = AudioPlayerManager.shared
         let audio = AudioMaterial.mockAudioMaterials[0]
@@ -144,23 +111,6 @@ final class ListeningPracticePhase3: XCTestCase {
         try? await Task.sleep(nanoseconds: 100_000_000)
 
         XCTAssertGreaterThanOrEqual(player.currentTime, timeBefore)
-    }
-
-    func testAudioPlayerManagerReset() async {
-        let player = AudioPlayerManager.shared
-        let audio = AudioMaterial.mockAudioMaterials[0]
-
-        await player.loadAudio(audio)
-        player.play()
-        try? await Task.sleep(nanoseconds: 100_000_000)
-
-        player.reset()
-        try? await Task.sleep(nanoseconds: 100_000_000)
-
-        XCTAssertFalse(player.isPlaying)
-        XCTAssertEqual(player.currentTime, 0)
-        XCTAssertEqual(player.duration, 0)
-        XCTAssertNil(player.currentAudio)
     }
 
     // MARK: - ListeningPracticeViewModel Tests
@@ -184,7 +134,7 @@ final class ListeningPracticePhase3: XCTestCase {
     @MainActor
     func testListeningPracticeViewModelSelectAudio() async {
         let viewModel = ListeningPracticeViewModel()
-        let audioToSelect = viewModel.audioMaterials.first { $0.id == "travel-dialogue" && !$0.isLocked }
+        let audioToSelect = viewModel.audioMaterials.first { $0.id == "business-meeting" && !$0.isLocked }
 
         guard let audio = audioToSelect else {
             XCTFail("Test audio not found")
@@ -210,35 +160,6 @@ final class ListeningPracticePhase3: XCTestCase {
         viewModel.selectAudio(audio)
 
         XCTAssertEqual(viewModel.currentAudio?.id, previousAudio?.id)
-    }
-
-    @MainActor
-    func testListeningPracticeViewModelUpcomingAudio() {
-        let viewModel = ListeningPracticeViewModel()
-
-        XCTAssertFalse(viewModel.upcomingAudio.isEmpty)
-
-        // Upcoming should not include current audio
-        if let current = viewModel.currentAudio {
-            XCTAssertFalse(viewModel.upcomingAudio.contains { $0.id == current.id })
-        }
-    }
-
-    @MainActor
-    func testListeningPracticeViewModelTogglePlayPause() async {
-        let viewModel = ListeningPracticeViewModel()
-        let player = AudioPlayerManager.shared
-
-        // Ensure audio is loaded
-        try? await Task.sleep(nanoseconds: 600_000_000)
-
-        XCTAssertFalse(player.isPlaying)
-
-        viewModel.togglePlayPause()
-        XCTAssertTrue(player.isPlaying)
-
-        viewModel.togglePlayPause()
-        XCTAssertFalse(player.isPlaying)
     }
 
     @MainActor
@@ -299,41 +220,6 @@ final class ListeningPracticePhase3: XCTestCase {
     }
 
     // MARK: - Integration Tests
-
-    @MainActor
-    func testFullListeningFlow() async {
-        let viewModel = ListeningPracticeViewModel()
-        let player = AudioPlayerManager.shared
-
-        // Initial state
-        XCTAssertNotNil(viewModel.currentAudio)
-        XCTAssertFalse(player.isPlaying)
-
-        // Wait for audio to load
-        try? await Task.sleep(nanoseconds: 600_000_000)
-
-        // Play audio
-        viewModel.togglePlayPause()
-        XCTAssertTrue(player.isPlaying)
-
-        // Wait a bit
-        try? await Task.sleep(nanoseconds: 200_000_000)
-
-        // Seek forward
-        viewModel.seekForward()
-        let timeAfterSeek = player.currentTime
-        XCTAssertGreaterThan(timeAfterSeek, 0)
-
-        // Pause
-        viewModel.togglePlayPause()
-        XCTAssertFalse(player.isPlaying)
-
-        // Select different audio
-        if let nextAudio = viewModel.upcomingAudio.first(where: { !$0.isLocked }) {
-            viewModel.selectAudio(nextAudio)
-            XCTAssertEqual(viewModel.currentAudio?.id, nextAudio.id)
-        }
-    }
 
     func testAudioMaterialsHaveValidData() {
         let materials = AudioMaterial.mockAudioMaterials

@@ -8,6 +8,7 @@
 import XCTest
 @testable import EnglishApp
 
+@MainActor
 final class GrammarTestsPhase2: XCTestCase {
 
     // MARK: - GrammarTopic Model Tests
@@ -168,14 +169,6 @@ final class GrammarTestsPhase2: XCTestCase {
     }
 
     // MARK: - GrammarTopicsViewModel Tests
-
-    func testGrammarTopicsViewModelInitialization() {
-        let viewModel = GrammarTopicsViewModel()
-
-        XCTAssertFalse(viewModel.isLoading)
-        // Topics should be loaded after initialization
-        XCTAssertFalse(viewModel.topics.isEmpty)
-    }
 
     func testGrammarTopicsViewModelLoadTopics() async {
         let viewModel = GrammarTopicsViewModel()

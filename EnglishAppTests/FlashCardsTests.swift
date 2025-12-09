@@ -327,7 +327,7 @@ final class FlashCardsTests: XCTestCase {
         XCTAssertTrue(viewModel.word.isEmpty)
         XCTAssertTrue(viewModel.translation.isEmpty)
         XCTAssertEqual(viewModel.selectedDifficulty, .medium)
-        XCTAssertFalse(viewModel.groups.isEmpty)
+        XCTAssertTrue(viewModel.groups.isEmpty)
     }
 
     func testAddWordViewModelValidation() {

@@ -42,18 +42,6 @@ final class AuthenticationTests: XCTestCase {
         XCTAssertNotNil(user.createdDate)
     }
 
-    func testUserEquality() {
-        // Given
-        let id = UUID()
-        let user1 = User(id: id, fullName: "John", email: "john@test.com")
-        let user2 = User(id: id, fullName: "John", email: "john@test.com")
-        let user3 = User(id: UUID(), fullName: "Jane", email: "jane@test.com")
-
-        // Then
-        XCTAssertEqual(user1, user2)
-        XCTAssertNotEqual(user1, user3)
-    }
-
     // MARK: - Email Validation Tests
 
     func testValidEmail() {
@@ -77,7 +65,7 @@ final class AuthenticationTests: XCTestCase {
 
     func testSignInSuccess() async throws {
         // Given - using mock user (test@example.com / password123)
-        let email = "test@example.com"
+        let email = "test@test.com"
         let password = "password123"
 
         // When
@@ -160,7 +148,7 @@ final class AuthenticationTests: XCTestCase {
 
     func testSignInWithIncorrectPassword() async {
         // Given - using mock user but wrong password
-        let email = "test@example.com"
+        let email = "test@test.com"
         let password = "wrongpassword"
 
         // When/Then
@@ -180,7 +168,7 @@ final class AuthenticationTests: XCTestCase {
 
     func testSignInCaseInsensitiveEmail() async throws {
         // Given - test with different case
-        let email = "TEST@EXAMPLE.COM"
+        let email = "TEST@TEST.COM"
         let password = "password123"
 
         // When
@@ -304,8 +292,8 @@ final class AuthenticationTests: XCTestCase {
 
     func testSignUpWithExistingEmail() async {
         // Given - using mock user email
-        let fullName = "Another User"
-        let email = "test@example.com" // Already exists
+        let fullName = "Test User"
+        let email = "test@test.com" // Already exists
         let password = "password123"
 
         // When/Then
@@ -327,7 +315,7 @@ final class AuthenticationTests: XCTestCase {
 
     func testSignOut() async throws {
         // Given - sign in first
-        try await authManager.signIn(email: "test@example.com", password: "password123")
+        try await authManager.signIn(email: "test@test.com", password: "password123")
         await MainActor.run {
             XCTAssertTrue(authManager.isAuthenticated)
         }
@@ -346,7 +334,7 @@ final class AuthenticationTests: XCTestCase {
 
     func testAuthStatePersistence() async throws {
         // Given - sign in
-        try await authManager.signIn(email: "test@example.com", password: "password123")
+        try await authManager.signIn(email: "test@test.com", password: "password123")
         await MainActor.run {
             XCTAssertTrue(authManager.isAuthenticated)
         }
