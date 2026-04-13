@@ -25,12 +25,16 @@ struct AddNewWordsGroupView: View {
                 VStack(spacing: 24) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Group Name")
-                            .font(.headline)
+                            .bold()
+                            .font(.title3)
                             .foregroundStyle(.primary)
 
                         TextField("Enter group name", text: $wordsVM.wordsGroup.name)
-                            .textFieldStyle(.roundedBorder)
+                            .textFieldStyle(.plain)
+                            .padding(.vertical, 8)
+                            .background(.appForeground)
                             .focused($isTextFieldFocused)
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                     .padding()
                     
@@ -48,21 +52,28 @@ struct AddNewWordsGroupView: View {
                                 .frame(height: 24)
                         } else {
                             Text("Save")
+                                .bold()
                                 .foregroundStyle(.white)
                                 .font(.headline)
                                 .padding()
                                 .frame(maxWidth: .infinity)
-                                .background(validInput ? Color.blue : Color.gray)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .background(validInput ? Color.blue : Color.paleSkyBlue)
+                                .clipShape(.rect(corners: .concentric))
                         }
                     }
                     .disabled(!validInput || wordsVM.isUploading)
-                    .padding(.horizontal)
-
-                    Spacer()
                 }
+                .padding(8)
+                .background(.appForeground)
+                .clipShape(RoundedRectangle(cornerRadius: 32))
+                .padding(.horizontal, 8)
+                .containerShape(
+                    .rect(cornerRadius: 32)
+                )
                 .padding(.top)
+                .shadow(color: .black.opacity(0.15), radius: 25)
             }
+            .scrollIndicators(.hidden)
         }
         .navigationBarBackButtonHidden()
         .navigationTitle("New Group")

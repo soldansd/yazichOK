@@ -23,18 +23,24 @@ struct MainTabView: View {
                     Label("Learn", systemImage: "book.fill")
                 }
                 .tag(1)
+            
+            TranslatorView()
+                .tabItem {
+                    Label("Translate", systemImage: "translate")
+                }
+                .tag(2)
 
             ProgressTabView()
                 .tabItem {
                     Label("Progress", systemImage: "trophy.fill")
                 }
-                .tag(2)
+                .tag(3)
 
             ProfileView()
                 .tabItem {
                     Label("Profile", systemImage: "person.fill")
                 }
-                .tag(3)
+                .tag(4)
         }
         .accentColor(.darkBlue)
     }

@@ -13,11 +13,12 @@ struct EnglishAppApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if authManager.isAuthenticated {
-                MainTabView()
-            } else {
-                SignInView()
-            }
+            MainTabView()
+//            if authManager.isAuthenticated {
+//                MainTabView()
+//            } else {
+//                SignInView()
+//            }
         }
     }
 }

@@ -7,6 +7,10 @@
 
 import Foundation
 
+class ViewModel {
+    @Published var count = 0
+}
+
 @MainActor
 class GrammarTestViewModel: ObservableObject {
     @Published var session: TestSession
