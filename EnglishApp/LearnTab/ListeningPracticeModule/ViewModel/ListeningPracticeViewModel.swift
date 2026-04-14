@@ -13,8 +13,14 @@ class ListeningPracticeViewModel: ObservableObject {
     @Published var audioMaterials: [AudioMaterial] = []
     @Published var currentAudio: AudioMaterial?
     @Published var upcomingAudio: [AudioMaterial] = []
+    @Published var currentSubtitle: String = ""
+    @Published var isTranscribingSubtitles: Bool = false
+    @Published var transcriptionError: String?
 
     private let audioPlayer = AudioPlayerManager.shared
+    private let transcriptionManager = AudioTranscriptionManager()
+    private var subtitleCues: [SubtitleCue] = []
+    private var transcriptionTask: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
 
     init() {
@@ -35,12 +41,23 @@ class ListeningPracticeViewModel: ObservableObject {
     private func observeAudioPlayer() {
         audioPlayer.$currentAudio
             .assign(to: &$currentAudio)
+        
+        audioPlayer.$currentTime
+            .sink { [weak self] time in
+                self?.updateSubtitle(for: time)
+            }
+            .store(in: &cancellables)
     }
 
     func selectAudio(_ audio: AudioMaterial) {
         guard !audio.isLocked else { return }
 
         currentAudio = audio
+        transcriptionError = nil
+        subtitleCues = []
+        currentSubtitle = ""
+        transcriptionTask?.cancel()
+        startTranscription(for: audio)
         audioPlayer.loadAudio(audio)
     }
 
@@ -73,5 +90,51 @@ class ListeningPracticeViewModel: ObservableObject {
         let minutes = Int(time) / 60
         let seconds = Int(time) % 60
         return String(format: "%d:%02d", minutes, seconds)
+    }
+    
+    private func startTranscription(for audio: AudioMaterial) {
+        guard let filename = audio.filename else { return }
+        let resourceName = filename.replacingOccurrences(of: ".mp3", with: "")
+        
+        guard let fileURL = Bundle.main.url(forResource: resourceName, withExtension: "mp3") else {
+            transcriptionError = "Audio file not found in bundle for subtitles."
+            return
+        }
+        
+        isTranscribingSubtitles = true
+        transcriptionTask = Task { [weak self] in
+            guard let self else { return }
+            
+            do {
+                let cues = try await transcriptionManager.transcribeAudioFile(at: fileURL)
+                
+                if Task.isCancelled { return }
+                
+                subtitleCues = cues
+                transcriptionError = nil
+                updateSubtitle(for: audioPlayer.currentTime)
+            } catch {
+                if Task.isCancelled { return }
+                
+                subtitleCues = []
+                currentSubtitle = ""
+                transcriptionError = error.localizedDescription
+            }
+            
+            isTranscribingSubtitles = false
+        }
+    }
+    
+    private func updateSubtitle(for currentTime: TimeInterval) {
+        guard !subtitleCues.isEmpty else {
+            currentSubtitle = ""
+            return
+        }
+        
+        if let activeCue = subtitleCues.first(where: { currentTime >= $0.startTime && currentTime < $0.endTime }) {
+            currentSubtitle = activeCue.text
+        } else {
+            currentSubtitle = ""
+        }
     }
 }

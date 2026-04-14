@@ -26,6 +26,8 @@ struct ListeningPracticeView: View {
                     // Audio Player Card
                     AudioPlayerCard(
                         audioPlayer: audioPlayer,
+                        currentSubtitle: viewModel.currentSubtitle,
+                        isTranscribingSubtitles: viewModel.isTranscribingSubtitles,
                         onPlayPause: {
                             viewModel.togglePlayPause()
                         },
@@ -40,6 +42,13 @@ struct ListeningPracticeView: View {
                         }
                     )
                     .padding(.horizontal)
+                    
+                    if let transcriptionError = viewModel.transcriptionError {
+                        Text(transcriptionError)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .padding(.horizontal)
+                    }
 
                     // Up Next section
                     if !viewModel.upcomingAudio.isEmpty {

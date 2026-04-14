@@ -9,6 +9,8 @@ import SwiftUI
 
 struct AudioPlayerCard: View {
     @ObservedObject var audioPlayer: AudioPlayerManager
+    let currentSubtitle: String
+    let isTranscribingSubtitles: Bool
     let onPlayPause: () -> Void
     let onSeekBackward: () -> Void
     let onSeekForward: () -> Void
@@ -29,7 +31,7 @@ struct AudioPlayerCard: View {
                     .bold()
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-
+        
             // Circular audio indicator / waveform placeholder
             ZStack {
                 Circle()
@@ -48,6 +50,8 @@ struct AudioPlayerCard: View {
                 }
             }
             .padding(.vertical, 8)
+            
+            subtitleSection
 
             // Progress bar
             GeometryReader { geometry in
@@ -127,11 +131,40 @@ struct AudioPlayerCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.05), radius: 8, x: 0, y: 2)
     }
+    
+    private var subtitleSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Subtitles")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            
+            if isTranscribingSubtitles {
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("Generating subtitles...")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                Text(currentSubtitle.isEmpty ? " " : currentSubtitle)
+                    .font(.body)
+                    .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                    .animation(.easeInOut(duration: 0.2), value: currentSubtitle)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.gray.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
 }
 
 #Preview {
     AudioPlayerCard(
         audioPlayer: AudioPlayerManager.shared,
+        currentSubtitle: "This is a preview subtitle line that changes with audio time.",
+        isTranscribingSubtitles: false,
         onPlayPause: {},
         onSeekBackward: {},
         onSeekForward: {},
