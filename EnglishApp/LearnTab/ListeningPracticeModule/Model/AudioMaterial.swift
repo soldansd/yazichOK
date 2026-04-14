@@ -33,7 +33,16 @@ struct AudioMaterial: Identifiable, Hashable {
         }
     }
 
-    init(id: String, title: String, filename: String? = nil, url: String? = nil, duration: TimeInterval, difficulty: DifficultyLevel, isLocked: Bool = false, category: String = "General") {
+    init(
+        id: String,
+        title: String,
+        filename: String? = nil,
+        url: String? = nil,
+        duration: TimeInterval,
+        difficulty: DifficultyLevel,
+        isLocked: Bool = false,
+        category: String = "General"
+    ) {
         self.id = id
         self.title = title
         self.filename = filename

@@ -10,7 +10,7 @@ import Translation
 
 struct TranslatorView: View {
     
-    @State private var coordinator = TranslationCoordinator()
+    @StateObject private var coordinator = TranslationCoordinator()
     @State private var vm = TranslatorViewModel()
     @FocusState private var isFocused: Bool
     @State private var languageSheet: LanguageSheet?
@@ -54,7 +54,7 @@ struct TranslatorView: View {
                 case .chat:
                     ChatView()
                 case .camera:
-                    Text("Camera")
+                    LiveVideoPreview()
                 }
             }
             .toolbar {

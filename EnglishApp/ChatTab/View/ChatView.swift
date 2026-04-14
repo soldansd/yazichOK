@@ -40,7 +40,9 @@ struct ChatView: View {
                     .lineLimit(1...4)
                 
                 Button {
-                    viewModel.sendMessage()
+                    Task {
+                        await viewModel.sendMessage()
+                    }
                 } label: {
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.system(size: 28))
@@ -77,7 +79,7 @@ private struct MessageRowView: View {
     @ViewBuilder
     private var bubble: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(message.text)
+            Text(.init(message.text))
                 .font(.body)
             
             if let feedback = message.grammarFeedback, !feedback.isEmpty {
