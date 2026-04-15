@@ -58,7 +58,11 @@ struct AddNewWordsGroupView: View {
                                 .font(.headline)
                                 .padding()
                                 .frame(maxWidth: .infinity)
-                                .background(validInput ? Color.blue : Color.paleSkyBlue)
+                                .background(
+                                    validInput
+                                        ? colorPaletteManager.palette.primary
+                                        : colorPaletteManager.palette.secondary
+                                )
                                 .clipShape(.rect(corners: .concentric))
                         }
                     }
@@ -94,7 +98,7 @@ struct AddNewWordsGroupView: View {
         Group {
             if wordsVM.isGeneratingImage {
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(.white)
+                    .fill(colorPaletteManager.palette.foreground)
                     .overlay {
                         LottieView(animation: .named("loading_text"))
                             .playing(loopMode: .loop)
@@ -116,7 +120,7 @@ struct AddNewWordsGroupView: View {
                     }
                 } label: {
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(.white)
+                        .fill(colorPaletteManager.palette.foreground)
                         .overlay {
                             Text("Generate group image")
                                 .gradientForeground(colors: [.purple, .pink, .blue])

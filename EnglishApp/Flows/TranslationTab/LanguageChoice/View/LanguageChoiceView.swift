@@ -22,6 +22,7 @@ struct LanguageChoiceView: View {
                 .lineLimit(1)
                 .font(.title2)
                 .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .primary)
+                .listRowBackground(colorPaletteManager.palette.foreground)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, TranslationUI.Spacing.small)
                 .contentShape(Rectangle())
@@ -37,6 +38,8 @@ struct LanguageChoiceView: View {
                     }
                 }
         }
+        .scrollContentBackground(.hidden)
+        .background(colorPaletteManager.palette.background)
         .scrollIndicators(.hidden)
         .task {
             await vm.fetchAvailableLanguages()
