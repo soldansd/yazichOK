@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct AudioListItemView: View {
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     let audio: AudioMaterial
     let isSelected: Bool
 
@@ -15,7 +16,7 @@ struct AudioListItemView: View {
         HStack(spacing: 16) {
             // Volume/Speaker icon
             Image(systemName: "speaker.wave.2.fill")
-                .foregroundStyle(isSelected ? .blue : .gray)
+                .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .gray)
                 .frame(width: 24)
 
             // Title and duration
@@ -39,7 +40,7 @@ struct AudioListItemView: View {
             }
         }
         .padding()
-        .background(isSelected ? .blue.opacity(0.05) : .white)
+        .background(isSelected ? colorPaletteManager.palette.secondary.opacity(0.25) : colorPaletteManager.palette.foreground)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }

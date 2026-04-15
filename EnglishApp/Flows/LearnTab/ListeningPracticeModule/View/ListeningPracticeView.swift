@@ -91,7 +91,7 @@ struct ListeningPracticeView: View {
                         .frame(height: 6)
 
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(.blue)
+                        .fill(colorPaletteManager.palette.primary)
                         .frame(
                             width: geometry.size.width * (Double(viewModel.getCompletedCount()) / Double(viewModel.getTotalCount())),
                             height: 6

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct AudioPlayerCard: View {
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @ObservedObject var audioPlayer: AudioPlayerManager
     let currentSubtitle: String
     let isTranscribingSubtitles: Bool
@@ -46,7 +47,7 @@ struct AudioPlayerCard: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 60, height: 60)
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(colorPaletteManager.palette.primary)
                 }
             }
             .padding(.vertical, 8)
@@ -63,7 +64,7 @@ struct AudioPlayerCard: View {
 
                     // Progress
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(.blue)
+                        .fill(colorPaletteManager.palette.primary)
                         .frame(
                             width: audioPlayer.duration > 0 ?
                                 geometry.size.width * (audioPlayer.currentTime / audioPlayer.duration) : 0,
@@ -104,7 +105,7 @@ struct AudioPlayerCard: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(.blue)
+                            .fill(colorPaletteManager.palette.primary)
                             .frame(width: 64, height: 64)
 
                         Image(systemName: audioPlayer.isPlaying ? "pause.fill" : "play.fill")
