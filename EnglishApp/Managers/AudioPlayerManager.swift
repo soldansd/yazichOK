@@ -23,15 +23,18 @@ class AudioPlayerManager: ObservableObject {
     private var player: AVPlayer?
     private var timeObserver: Any?
     private var cancellables = Set<AnyCancellable>()
+    private var isAudioSessionConfigured = false
 
     private init() {
-        setupAudioSession()
     }
 
     private func setupAudioSession() {
+        guard !isAudioSessionConfigured else { return }
+        
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)
+            isAudioSessionConfigured = true
         } catch {
             playbackError = "Audio session setup failed: \(error.localizedDescription)"
         }
@@ -108,6 +111,8 @@ class AudioPlayerManager: ObservableObject {
     }
 
     func play() {
+        setupAudioSession()
+        
         if player != nil {
             player?.play()
             isPlaying = true

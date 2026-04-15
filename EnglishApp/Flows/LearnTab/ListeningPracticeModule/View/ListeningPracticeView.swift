@@ -65,6 +65,7 @@ struct ListeningPracticeView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {
             audioPlayer.pause()
+            viewModel.stopTranscription()
         }
     }
 

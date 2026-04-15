@@ -40,28 +40,39 @@ final class AudioTranscriptionManager {
         request.shouldReportPartialResults = false
         request.requiresOnDeviceRecognition = false
         
-        return try await withCheckedThrowingContinuation { continuation in
-            recognizer.recognitionTask(with: request) { result, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-                
-                guard let result, result.isFinal else { return }
-                
-                let subtitleCues = result.bestTranscription.segments.compactMap { segment -> SubtitleCue? in
-                    let text = segment.substring.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !text.isEmpty else { return nil }
+        let taskHolder = RecognitionTaskHolder()
+        let continuationState = ContinuationState()
+        
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                taskHolder.task = recognizer.recognitionTask(with: request) { result, error in
+                    if let error {
+                        continuationState.resumeOnce {
+                            continuation.resume(throwing: error)
+                        }
+                        return
+                    }
                     
-                    return SubtitleCue(
-                        startTime: segment.timestamp,
-                        endTime: segment.timestamp + segment.duration,
-                        text: text
-                    )
+                    guard let result, result.isFinal else { return }
+                    
+                    let subtitleCues = result.bestTranscription.segments.compactMap { segment -> SubtitleCue? in
+                        let text = segment.substring.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !text.isEmpty else { return nil }
+                        
+                        return SubtitleCue(
+                            startTime: segment.timestamp,
+                            endTime: segment.timestamp + segment.duration,
+                            text: text
+                        )
+                    }
+                    
+                    continuationState.resumeOnce {
+                        continuation.resume(returning: self.mergeNearby(subtitleCues))
+                    }
                 }
-                
-                continuation.resume(returning: self.mergeNearby(subtitleCues))
             }
+        } onCancel: {
+            taskHolder.task?.cancel()
         }
     }
     
@@ -96,5 +107,23 @@ final class AudioTranscriptionManager {
         
         merged.append(current)
         return merged
+    }
+}
+
+private final class RecognitionTaskHolder {
+    var task: SFSpeechRecognitionTask?
+}
+
+private final class ContinuationState {
+    private let lock = NSLock()
+    private var hasResumed = false
+    
+    func resumeOnce(_ resumeBlock: () -> Void) {
+        lock.lock()
+        defer { lock.unlock() }
+        
+        guard !hasResumed else { return }
+        hasResumed = true
+        resumeBlock()
     }
 }

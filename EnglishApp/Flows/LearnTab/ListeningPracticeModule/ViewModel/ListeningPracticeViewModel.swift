@@ -22,6 +22,10 @@ class ListeningPracticeViewModel: ObservableObject {
     private var subtitleCues: [SubtitleCue] = []
     private var transcriptionTask: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
+    
+    deinit {
+        transcriptionTask?.cancel()
+    }
 
     init() {
         loadAudioMaterials()
@@ -57,7 +61,6 @@ class ListeningPracticeViewModel: ObservableObject {
         subtitleCues = []
         currentSubtitle = ""
         transcriptionTask?.cancel()
-        startTranscription(for: audio)
         audioPlayer.loadAudio(audio)
     }
 
@@ -66,7 +69,18 @@ class ListeningPracticeViewModel: ObservableObject {
             audioPlayer.pause()
         } else {
             audioPlayer.play()
+            
+            // Start subtitle generation only when user actually starts playback.
+            if subtitleCues.isEmpty, transcriptionTask == nil, let currentAudio {
+                startTranscription(for: currentAudio)
+            }
         }
+    }
+    
+    func stopTranscription() {
+        transcriptionTask?.cancel()
+        transcriptionTask = nil
+        isTranscribingSubtitles = false
     }
 
     func seekBackward() {
@@ -104,6 +118,10 @@ class ListeningPracticeViewModel: ObservableObject {
         isTranscribingSubtitles = true
         transcriptionTask = Task { [weak self] in
             guard let self else { return }
+            defer {
+                transcriptionTask = nil
+                isTranscribingSubtitles = false
+            }
             
             do {
                 let cues = try await transcriptionManager.transcribeAudioFile(at: fileURL)
@@ -120,8 +138,6 @@ class ListeningPracticeViewModel: ObservableObject {
                 currentSubtitle = ""
                 transcriptionError = error.localizedDescription
             }
-            
-            isTranscribingSubtitles = false
         }
     }
     
