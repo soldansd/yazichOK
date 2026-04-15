@@ -23,21 +23,6 @@ struct HomeView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    Picker("Theme", selection: Binding(
-                        get: { colorPaletteManager.palette },
-                        set: { colorPaletteManager.setPaletteWithAnimation($0) }
-                    )) {
-                        ForEach(PaletteType.allCases, id: \.self) { type in
-                            Label {
-                                Text(type.rawValue)
-                            } icon: {
-                                SegmentedColorCircle(colors: [type.palette.secondary, type.palette.primary])
-                            }
-                            .tag(type.palette)
-                        }
-                    }
-                    .pickerStyle(.wheel)
-                    
                     speachAssesment
                         .padding(.top, 36)
 

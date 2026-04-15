@@ -11,7 +11,7 @@ import UIKit
 
 enum PaletteType: String, CaseIterable {
     case system = "System"
-    case custom = "Custom"
+    case azure = "Azure"
     case sunset = "Sunset"
     case forest = "Forest"
     case lavender = "Lavender"
@@ -26,12 +26,12 @@ enum PaletteType: String, CaseIterable {
                 secondary: .blue.opacity(0.8)
             )
             
-        case .custom:
+        case .azure:
             ColorPalette(
-                background: Color("appBackground"),
-                foreground: Color("appForeground"),
-                primary: Color("darkBlue"),
-                secondary: Color("pastelBlue")
+                background: .appBackground,
+                foreground: .appForeground,
+                primary: .darkBlue,
+                secondary: .pastelBlue
             )
             
         case .sunset:

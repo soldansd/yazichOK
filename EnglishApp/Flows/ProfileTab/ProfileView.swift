@@ -46,6 +46,28 @@ struct ProfileView: View {
 
                     // Settings sections
                     VStack(spacing: 0) {
+                        
+                        Picker(selection: Binding(
+                            get: { colorPaletteManager.currentType },
+                            set: { colorPaletteManager.setTypeWithAnimation($0) }
+                        )) {
+                            ForEach(PaletteType.allCases, id: \.self) { type in
+                                Label {
+                                    Text(type.rawValue)
+                                } icon: {
+                                    SegmentedColorCircle(colors: [type.palette.secondary, type.palette.primary])
+                                        .frame(width: 18, height: 18)
+                                }
+                                .tag(type)
+                            }
+                        } label: {
+                            settingRow(icon: "swatchpalette.fill", title: "App color palette", showChevron: false)
+                        }
+                        .tint(.primary)
+                        .pickerStyle(.navigationLink)
+                        .padding(.trailing)
+                        
+                        Divider().padding(.leading, 60)
                         settingRow(icon: "person.fill", title: "Account Settings")
                         Divider().padding(.leading, 60)
                         settingRow(icon: "bell.fill", title: "Notifications")
@@ -79,7 +101,7 @@ struct ProfileView: View {
         }
     }
 
-    private func settingRow(icon: String, title: String) -> some View {
+    private func settingRow(icon: String, title: String, showChevron: Bool = true) -> some View {
         HStack {
             Image(systemName: icon)
                 .foregroundStyle(colorPaletteManager.palette.primary)
@@ -91,12 +113,14 @@ struct ProfileView: View {
                 .padding(.vertical, 16)
 
             Spacer()
-
-            Image(systemName: "chevron.right")
-                .foregroundStyle(.secondary)
-                .font(.caption)
-                .padding(.trailing)
+            
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.secondary)
+                    .font(.caption)
+            }
         }
+        .padding(.trailing)
     }
 }
 

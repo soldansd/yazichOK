@@ -11,15 +11,17 @@ import SwiftUI
 @Observable
 final class ColorPaletteManager {
     
-    var palette: ColorPalette
-        
+    var currentType: PaletteType
+
+    var palette: ColorPalette { currentType.palette }
+
     init(_ type: PaletteType) {
-        palette = type.palette
+        self.currentType = type
     }
-    
-    func setPaletteWithAnimation(_ palette: ColorPalette) {
+
+    func setTypeWithAnimation(_ type: PaletteType) {
         withAnimation(.bouncy(duration: 1.0)) {
-            self.palette = palette
+            currentType = type
         }
     }
 }
