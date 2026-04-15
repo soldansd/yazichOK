@@ -84,16 +84,24 @@ final class AudioTranscriptionManager {
         }
     }
     
-    private func mergeNearby(_ cues: [SubtitleCue], maxGap: TimeInterval = 0.25) -> [SubtitleCue] {
+    private func mergeNearby(
+        _ cues: [SubtitleCue],
+        maxGap: TimeInterval = 0.25,
+        maxCueDuration: TimeInterval = 3.0
+    ) -> [SubtitleCue] {
         guard !cues.isEmpty else { return [] }
-        
+
         var merged: [SubtitleCue] = []
         var current = cues[0]
-        
+
         for cue in cues.dropFirst() {
             let gap = cue.startTime - current.endTime
-            
-            if gap <= maxGap {
+            let mergedDuration = cue.endTime - current.startTime
+
+            let canMergeByGap = gap <= maxGap
+            let canMergeByDuration = mergedDuration <= maxCueDuration
+
+            if canMergeByGap && canMergeByDuration {
                 current = SubtitleCue(
                     startTime: current.startTime,
                     endTime: cue.endTime,
@@ -104,7 +112,7 @@ final class AudioTranscriptionManager {
                 current = cue
             }
         }
-        
+
         merged.append(current)
         return merged
     }

@@ -143,13 +143,13 @@ struct AudioPlayerCard: View {
                     ProgressView()
                         .controlSize(.small)
                     Text("Generating subtitles...")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             } else {
                 Text(currentSubtitle.isEmpty ? " " : currentSubtitle)
                     .font(.body)
-                    .frame(maxWidth: .infinity, minHeight: 42, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .animation(.easeInOut(duration: 0.2), value: currentSubtitle)
             }
         }
