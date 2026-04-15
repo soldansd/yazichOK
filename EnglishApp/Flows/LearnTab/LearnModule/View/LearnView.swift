@@ -20,66 +20,60 @@ struct LearnView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    // Header
                     HStack {
-                        // Profile image
-                        Image(systemName: "person.circle.fill")
+                        Image(systemName: LearnUI.Symbol.avatar)
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 44, height: 44)
+                            .frame(width: LearnUI.Size.avatar, height: LearnUI.Size.avatar)
                             .foregroundStyle(colorPaletteManager.palette.primary)
 
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: LearnUI.Spacing.profileText) {
                             if let user = authManager.currentUser {
                                 Text("Hello, \(user.fullName.components(separatedBy: " ").first ?? user.fullName)!")
                                     .font(.body)
                                     .bold()
                             } else {
-                                Text("Hello!")
+                                Text(LearnUI.Text.hello)
                                     .font(.body)
                                     .bold()
                             }
 
-                            Text("Intermediate Level")
+                            Text(LearnUI.Text.level)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
 
                         Spacer()
 
-                        // Notification bell
                         Button {
-                            // Future: Handle notifications
+                            
                         } label: {
-                            Image(systemName: "bell.fill")
+                            Image(systemName: LearnUI.Symbol.bell)
                                 .foregroundStyle(colorPaletteManager.palette.primary)
                         }
                     }
                     .padding()
 
-                    // Learning options list
                     VStack(spacing: 0) {
-                        // Listening Practice
-                        learnOptionRow(
-                            title: "Listening Practice",
+                        LearnOptionRow(
+                            title: LearnUI.Text.listeningPractice,
                             action: {
                                 learnCoordinator.push(.listeningPractice)
                             }
                         )
 
                         Divider()
-                            .padding(.leading, 16)
+                            .padding(.leading, LearnUI.Spacing.dividerInset)
 
-                        // Tests
-                        learnOptionRow(
-                            title: "Tests",
+                        LearnOptionRow(
+                            title: LearnUI.Text.tests,
                             action: {
                                 learnCoordinator.push(.grammarTopics)
                             }
                         )
 
                         Divider()
-                            .padding(.leading, 16)
+                            .padding(.leading, LearnUI.Spacing.dividerInset)
                     }
                     .background(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 0))
@@ -106,27 +100,6 @@ struct LearnView: View {
                 }
             }
         }
-    }
-
-    @ViewBuilder
-    private func learnOptionRow(title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                Text(title)
-                    .font(.body)
-                    .foregroundStyle(.primary)
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
-            }
-            .padding()
-            .background(.white)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
     }
 }
 
