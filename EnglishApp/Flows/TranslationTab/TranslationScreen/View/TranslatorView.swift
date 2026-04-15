@@ -24,24 +24,21 @@ struct TranslatorView: View {
                     .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
                 
-                VStack(spacing: 16) {
-                    VStack(spacing: 20) {
+                VStack(spacing: TranslationUI.Spacing.large) {
+                    VStack(spacing: TranslationUI.Spacing.section) {
                         sourceTextField
                         translationStateSection
                         
                         Spacer()
                     }
-                    .padding()
-                    .background(colorPaletteManager.palette.foreground)
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-                    .padding(.top, 16)
+                    .translationCardStyle(background: colorPaletteManager.palette.foreground)
+                    .padding(.top, TranslationUI.Spacing.large)
                     
                     bottomBar
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, TranslationUI.Layout.horizontalPadding)
                 .padding(.bottom)
                 .onTapGesture {
-                    // Dismiss keyboard when tapping outside the text field
                     isFocused = false
                 }
             }
@@ -59,16 +56,16 @@ struct TranslatorView: View {
                         Button {
                             coordinator.push(.camera)
                         } label: {
-                            Label("Camera", systemImage: "camera")
+                            Label(TranslationUI.Text.camera, systemImage: TranslationUI.Symbol.camera)
                         }
                         
                         Button {
                             coordinator.push(.chat)
                         } label: {
-                            Label("Chat", systemImage: "chart.bar.horizontal.page")
+                            Label(TranslationUI.Text.chat, systemImage: TranslationUI.Symbol.chat)
                         }
                     } label: {
-                        Image(systemName: "ellipsis.circle")
+                        Image(systemName: TranslationUI.Symbol.menu)
                     }
                 }
             }
@@ -120,8 +117,7 @@ struct TranslatorView: View {
     
     private var sourceTextField: some View {
         HStack(alignment: .top) {
-            // Input
-            TextField("Enter text", text: $vm.sourceText, axis: .vertical)
+            TextField(TranslationUI.Text.enterText, text: $vm.sourceText, axis: .vertical)
                 .lineLimit(1...10)
                 .focused($isFocused)
                 .font(.title2)
@@ -132,7 +128,7 @@ struct TranslatorView: View {
                 Button {
                     vm.clearSourceText()
                 } label: {
-                    Image(systemName: "xmark.circle.fill")
+                    Image(systemName: TranslationUI.Symbol.clear)
                         .foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
@@ -142,26 +138,26 @@ struct TranslatorView: View {
                 Button {
                     vm.stopTranscribing()
                 } label: {
-                    Image(systemName: "stop.circle")
+                    Image(systemName: TranslationUI.Symbol.stop)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 20, height: 20)
+                        .frame(width: TranslationUI.Size.icon, height: TranslationUI.Size.icon)
                         .foregroundStyle(.red)
                 }
             } else {
                 Button {
                     vm.startTranscribing()
                 } label: {
-                    Image(systemName: "microphone.fill")
+                    Image(systemName: TranslationUI.Symbol.microphone)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 20, height: 20)
+                        .frame(width: TranslationUI.Size.icon, height: TranslationUI.Size.icon)
                         .foregroundStyle(colorPaletteManager.palette.primary)
                 }
             }
         }
-        .padding(14)
-        .padding(.bottom, 32)
+        .padding(TranslationUI.Layout.inputVerticalPadding)
+        .padding(.bottom, TranslationUI.Layout.sourceBottomPadding)
     }
     
     private func targetText(_ text: String) -> some View {
@@ -174,39 +170,39 @@ struct TranslatorView: View {
             Button {
                 vm.voiceOverTargetText()
             } label: {
-                Image(systemName: "speaker.wave.2.fill")
+                Image(systemName: TranslationUI.Symbol.speaker)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 20, height: 20)
+                    .frame(width: TranslationUI.Size.icon, height: TranslationUI.Size.icon)
                     .foregroundStyle(colorPaletteManager.palette.primary)
             }
             .buttonStyle(.plain)
             .disabled(!vm.hasTargetText)
            
         }
-        .padding(14)
-        .padding(.top, 32)
+        .padding(TranslationUI.Layout.inputVerticalPadding)
+        .padding(.top, TranslationUI.Layout.translatedTopPadding)
     }
     
     private var translationStateSection: some View {
         Group {
             if vm.isTranslating {
-                HStack(spacing: 8) {
+                HStack(spacing: TranslationUI.Spacing.small) {
                     ProgressView()
-                    Text("Translating...")
+                    Text(TranslationUI.Text.translating)
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 8)
+                .padding(.top, TranslationUI.Spacing.small)
             } else if let error = vm.translationError {
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: TranslationUI.Spacing.small) {
                     horizontalDivider
                     Text(error)
                         .foregroundStyle(.red)
                         .font(.subheadline)
                 }
             } else if let text = vm.targetText {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: TranslationUI.Spacing.medium) {
                     horizontalDivider
                     targetText(text)
                 }
@@ -218,8 +214,8 @@ struct TranslatorView: View {
         HStack {
             Spacer()
             Rectangle()
-                .frame(width: 100, height: 4)
-                .clipShape(RoundedRectangle(cornerRadius: 2))
+                .frame(width: TranslationUI.Size.dividerWidth, height: TranslationUI.Size.dividerHeight)
+                .clipShape(RoundedRectangle(cornerRadius: TranslationUI.Radius.divider))
             Spacer()
         }
         .foregroundStyle(.pastelCyan)
@@ -230,14 +226,13 @@ struct TranslatorView: View {
             languageChoice
             //translateButton
         }
-        .padding(4)
+        .padding(TranslationUI.Spacing.xSmall)
         .background(colorPaletteManager.palette.foreground)
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .clipShape(RoundedRectangle(cornerRadius: TranslationUI.Radius.card))
     }
     
     private var languageChoice: some View {
-        // Language pickers + swap
-        HStack(spacing: 12) {
+        HStack(spacing: TranslationUI.Spacing.medium) {
             Spacer()
                       
             Button {
@@ -249,7 +244,7 @@ struct TranslatorView: View {
                     .foregroundStyle(colorPaletteManager.palette.primary)
                     .font(.title2)
                     .fontWeight(.medium)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, TranslationUI.Spacing.medium)
                     .padding(.vertical, 10)
             }
             .buttonStyle(.plain)
@@ -259,8 +254,8 @@ struct TranslatorView: View {
             Button {
                 vm.swapLanguages()
             } label: {
-                Image(systemName: "repeat")
-                    .frame(width: 32, height: 32)
+                Image(systemName: TranslationUI.Symbol.swap)
+                    .frame(width: TranslationUI.Size.swapIcon, height: TranslationUI.Size.swapIcon)
                     .foregroundStyle(colorPaletteManager.palette.primary)
             }
             .buttonStyle(.plain)
@@ -276,7 +271,7 @@ struct TranslatorView: View {
                     .foregroundStyle(colorPaletteManager.palette.primary)
                     .font(.title2)
                     .fontWeight(.medium)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, TranslationUI.Spacing.medium)
                     .padding(.vertical, 10)
             }
             .buttonStyle(.plain)
@@ -287,36 +282,24 @@ struct TranslatorView: View {
     }
     
     private var translateButton: some View {
-        // Action
         Button {
             vm.triggerTranslation()
         } label: {
-            Text("Translate")
+            Text(TranslationUI.Text.translate)
                 .foregroundStyle(colorPaletteManager.palette.foreground)
                 .bold()
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
                 .background(colorPaletteManager.palette.primary)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .clipShape(RoundedRectangle(cornerRadius: TranslationUI.Radius.cta))
         }
         .disabled(!vm.canTranslate)
         .opacity(vm.canTranslate ? 1 : 0.5)
-        .padding([.horizontal, .bottom])
+        .padding([.horizontal, .bottom], TranslationUI.Spacing.medium)
         .buttonStyle(.plain)
     }
 }
-
-private enum LanguageSheet: String, Identifiable {
-    case source
-    case target
-    
-    var id: String {
-        rawValue
-    }
-}
-
-
 #Preview {
     TranslatorView()
 }

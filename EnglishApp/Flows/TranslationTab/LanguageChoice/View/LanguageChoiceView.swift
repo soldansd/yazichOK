@@ -23,7 +23,7 @@ struct LanguageChoiceView: View {
                 .font(.title2)
                 .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.vertical, 8)
+                .padding(.vertical, TranslationUI.Spacing.small)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     selectedLanguage = language
