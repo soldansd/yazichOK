@@ -50,11 +50,9 @@ struct FlashCardsMainView: View {
                     coordinator.push(.addNewWordsGroup)
                 } label: {
                     Image(systemName: "plus")
-                        .foregroundStyle(.darkPurple)
                 }
             }
-        }
-        .toolbar {
+            
             ToolbarItem(placement: .topBarLeading) {
                 BackButtonToolbar()
             }
