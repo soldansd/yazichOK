@@ -23,50 +23,44 @@ struct TestSummaryView: View {
     private var resultMessage: String {
         switch scorePercentage {
         case 90...100:
-            return "Excellent work!"
+            return GrammarTestUI.Text.excellent
         case 70..<90:
-            return "Great job!"
+            return GrammarTestUI.Text.great
         case 50..<70:
-            return "Good effort!"
+            return GrammarTestUI.Text.good
         default:
-            return "Keep practicing!"
+            return GrammarTestUI.Text.keepPracticing
         }
     }
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: GrammarTestUI.Spacing.large) {
             Spacer()
 
-            // Trophy icon
-            Image(systemName: scorePercentage >= 70 ? "trophy.fill" : "checkmark.circle.fill")
-                .font(.system(size: 80))
+            Image(systemName: scorePercentage >= 70 ? GrammarTestUI.Symbol.trophy : GrammarTestUI.Symbol.success)
+                .font(.system(size: GrammarTestUI.Size.summaryIcon))
                 .foregroundStyle(scorePercentage >= 70 ? .yellow : .green)
                 .padding()
 
-            // Result message
             Text(resultMessage)
                 .font(.title)
                 .bold()
 
-            // Topic name
             Text(topicName)
                 .font(.headline)
                 .foregroundStyle(.secondary)
 
-            // Statistics card
-            VStack(spacing: 16) {
-                // Score percentage
+            VStack(spacing: GrammarTestUI.Spacing.medium) {
                 Text("\(scorePercentage)%")
                     .font(.system(size: 48, weight: .bold))
                     .foregroundStyle(colorPaletteManager.palette.primary)
 
                 Divider()
 
-                // Correct answers
                 HStack {
-                    Image(systemName: "checkmark.circle.fill")
+                    Image(systemName: GrammarTestUI.Symbol.success)
                         .foregroundStyle(.green)
-                    Text("Correct answers:")
+                    Text(GrammarTestUI.Text.correctAnswers)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text("\(correctAnswers)")
@@ -74,11 +68,10 @@ struct TestSummaryView: View {
                         .foregroundStyle(.green)
                 }
 
-                // Incorrect answers
                 HStack {
-                    Image(systemName: "xmark.circle.fill")
+                    Image(systemName: GrammarTestUI.Symbol.error)
                         .foregroundStyle(.red)
-                    Text("Incorrect answers:")
+                    Text(GrammarTestUI.Text.incorrectAnswers)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text("\(incorrectAnswers)")
@@ -88,9 +81,8 @@ struct TestSummaryView: View {
 
                 Divider()
 
-                // Total questions
                 HStack {
-                    Text("Total questions:")
+                    Text(GrammarTestUI.Text.totalQuestions)
                         .foregroundStyle(.secondary)
                     Spacer()
                     Text("\(totalQuestions)")
@@ -99,26 +91,25 @@ struct TestSummaryView: View {
             }
             .padding()
             .background(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
+            .clipShape(RoundedRectangle(cornerRadius: GrammarTestUI.Radius.card))
+            .shadow(color: .black.opacity(GrammarTestUI.Opacity.shadow), radius: 8, x: 0, y: 4)
             .padding(.horizontal)
 
             Spacer()
 
-            // Close button
             Button {
                 onClose()
             } label: {
-                Text("Done")
+                Text(GrammarTestUI.Text.done)
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(colorPaletteManager.palette.primary)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: GrammarTestUI.Radius.control))
             }
             .padding(.horizontal)
-            .padding(.bottom, 32)
+            .padding(.bottom, GrammarTestUI.Spacing.bottomInset)
         }
     }
 }

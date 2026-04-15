@@ -13,43 +13,40 @@ struct TestResultCard: View {
     let onContinue: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            // Result header
-            HStack(spacing: 12) {
-                Image(systemName: isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
+        VStack(alignment: .leading, spacing: GrammarTestUI.Spacing.medium) {
+            HStack(spacing: GrammarTestUI.Spacing.medium) {
+                Image(systemName: isCorrect ? GrammarTestUI.Symbol.success : GrammarTestUI.Symbol.error)
                     .font(.title2)
                     .foregroundStyle(isCorrect ? .green : .red)
 
-                Text(isCorrect ? "Correct!" : "Incorrect")
+                Text(isCorrect ? GrammarTestUI.Text.correct : GrammarTestUI.Text.incorrect)
                     .font(.headline)
                     .foregroundStyle(isCorrect ? .green : .red)
 
                 Spacer()
             }
 
-            // Explanation
             Text(explanation)
                 .font(.body)
                 .foregroundStyle(isCorrect ? Color(red: 0.0, green: 0.5, blue: 0.4) : .red.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
 
-            // Continue button
             Button {
                 onContinue()
             } label: {
-                Text("Continue")
+                Text(GrammarTestUI.Text.continueAction)
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(isCorrect ? Color(red: 0.0, green: 0.6, blue: 0.5) : .red)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: GrammarTestUI.Radius.control))
             }
         }
         .padding()
         .background(isCorrect ? Color(red: 0.85, green: 0.98, blue: 0.95) : .red.opacity(0.1))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+        .clipShape(RoundedRectangle(cornerRadius: GrammarTestUI.Radius.card))
+        .shadow(color: .black.opacity(GrammarTestUI.Opacity.resultShadow), radius: 4, x: 0, y: 2)
     }
 }
 

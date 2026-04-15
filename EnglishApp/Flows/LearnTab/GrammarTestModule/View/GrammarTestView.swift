@@ -24,35 +24,14 @@ struct GrammarTestView: View {
                 .ignoresSafeArea()
 
             if showingSummary {
-                TestSummaryView(
-                    topicName: viewModel.session.topicName,
-                    correctAnswers: viewModel.session.correctAnswersCount,
-                    incorrectAnswers: viewModel.session.incorrectAnswersCount,
-                    totalQuestions: viewModel.session.totalQuestions,
-                    onClose: {
-                        learnCoordinator.pop()
-                    }
-                )
+                summaryView
             } else {
                 VStack(spacing: 0) {
-                    // Progress bar
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            Rectangle()
-                                .fill(.gray.opacity(0.2))
-                                .frame(height: 6)
-
-                            Rectangle()
-                                .fill(.green)
-                                .frame(width: geometry.size.width * viewModel.getProgressPercentage(), height: 6)
-                        }
-                    }
-                    .frame(height: 6)
+                    GrammarTestProgressBar(progress: viewModel.getProgressPercentage())
 
                     ScrollView {
-                        VStack(spacing: 20) {
+                        VStack(spacing: GrammarTestUI.Spacing.section) {
                             if let currentQuestion = viewModel.currentQuestion {
-                                // Question card
                                 TestQuestionCard(
                                     question: currentQuestion,
                                     questionNumber: viewModel.session.currentQuestionIndex + 1,
@@ -65,24 +44,16 @@ struct GrammarTestView: View {
                                     }
                                 )
 
-                                // Check button
                                 if !viewModel.hasCheckedAnswer {
-                                    Button {
-                                        viewModel.checkAnswer()
-                                    } label: {
-                                        Text("Check")
-                                            .font(.headline)
-                                            .foregroundStyle(.white)
-                                            .frame(maxWidth: .infinity)
-                                            .padding()
-                                            .background(viewModel.canCheckAnswer ? colorPaletteManager.palette.primary : .gray)
-                                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                                    }
-                                    .disabled(!viewModel.canCheckAnswer)
+                                    GrammarTestCheckButton(
+                                        enabled: viewModel.canCheckAnswer,
+                                        onTap: {
+                                            viewModel.checkAnswer()
+                                        }
+                                    )
                                     .padding(.horizontal)
                                 }
 
-                                // Result card
                                 if viewModel.showingResult {
                                     TestResultCard(
                                         isCorrect: viewModel.isAnswerCorrect,
@@ -101,7 +72,7 @@ struct GrammarTestView: View {
                             }
                         }
                         .padding(.top)
-                        .padding(.bottom, 32)
+                        .padding(.bottom, GrammarTestUI.Spacing.bottomInset)
                     }
                 }
             }
@@ -110,16 +81,24 @@ struct GrammarTestView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                HStack(spacing: 8) {
-                    Text("\(viewModel.session.correctAnswersCount)/\(viewModel.session.totalQuestions)")
-                        .font(.headline)
-                        .foregroundStyle(.green)
-
-                    Image(systemName: "trophy.fill")
-                        .foregroundStyle(.green)
-                }
+                GrammarTestScoreView(
+                    correctAnswers: viewModel.session.correctAnswersCount,
+                    totalQuestions: viewModel.session.totalQuestions
+                )
             }
         }
+    }
+    
+    private var summaryView: some View {
+        TestSummaryView(
+            topicName: viewModel.session.topicName,
+            correctAnswers: viewModel.session.correctAnswersCount,
+            incorrectAnswers: viewModel.session.incorrectAnswersCount,
+            totalQuestions: viewModel.session.totalQuestions,
+            onClose: {
+                learnCoordinator.pop()
+            }
+        )
     }
 }
 

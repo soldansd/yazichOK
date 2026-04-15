@@ -15,22 +15,20 @@ struct TestQuestionCard: View {
     let hasCheckedAnswer: Bool
     let isAnswerCorrect: Bool
     let onSelectAnswer: (Int) -> Void
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            // Question number
-            Text("Question \(questionNumber) of \(totalQuestions)")
+        VStack(alignment: .leading, spacing: GrammarTestUI.Spacing.section) {
+            Text("\(GrammarTestUI.Text.question) \(questionNumber) \(GrammarTestUI.Text.of) \(totalQuestions)")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            // Question text
             Text(question.question)
                 .font(.body)
                 .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            // Answer options
-            VStack(spacing: 12) {
+            VStack(spacing: GrammarTestUI.Spacing.medium) {
                 ForEach(Array(question.options.enumerated()), id: \.offset) { index, option in
                     answerButton(text: option, index: index)
                 }
@@ -54,17 +52,17 @@ struct TestQuestionCard: View {
                 Spacer()
 
                 if hasCheckedAnswer && index == selectedAnswerIndex {
-                    Image(systemName: isAnswerCorrect ? "checkmark" : "xmark")
+                    Image(systemName: isAnswerCorrect ? GrammarTestUI.Symbol.checkmark : GrammarTestUI.Symbol.xmark)
                         .foregroundStyle(isAnswerCorrect ? .green : .red)
                 }
             }
             .padding()
             .background(backgroundColor(for: index))
             .overlay(
-                RoundedRectangle(cornerRadius: 12)
+                RoundedRectangle(cornerRadius: GrammarTestUI.Radius.control)
                     .stroke(borderColor(for: index), lineWidth: isSelected(index) ? 2 : 1)
             )
-            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .clipShape(RoundedRectangle(cornerRadius: GrammarTestUI.Radius.control))
         }
         .buttonStyle(.plain)
         .disabled(hasCheckedAnswer)
@@ -78,14 +76,17 @@ struct TestQuestionCard: View {
         if hasCheckedAnswer && isSelected(index) {
             return isAnswerCorrect ? .green.opacity(0.1) : .red.opacity(0.1)
         }
-        return isSelected(index) ? .green.opacity(0.05) : .white
+        
+        return isSelected(index)
+            ? colorPaletteManager.palette.secondary.opacity(0.25)
+            : colorPaletteManager.palette.foreground
     }
 
     private func borderColor(for index: Int) -> Color {
         if hasCheckedAnswer && isSelected(index) {
             return isAnswerCorrect ? .green : .red
         }
-        return isSelected(index) ? .green : .gray.opacity(0.3)
+        return isSelected(index) ? colorPaletteManager.palette.primary : .gray.opacity(0.3)
     }
 
     private func textColor(for index: Int) -> Color {

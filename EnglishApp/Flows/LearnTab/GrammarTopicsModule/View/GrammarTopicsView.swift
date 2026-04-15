@@ -45,7 +45,7 @@ struct GrammarTopicsView: View {
                                         .font(.caption)
                                 }
                                 .padding()
-                                .background(.white)
+                                .background(colorPaletteManager.palette.foreground)
                             }
                             .buttonStyle(.plain)
 
@@ -55,7 +55,7 @@ struct GrammarTopicsView: View {
                             }
                         }
                     }
-                    .background(.white)
+                    .background(colorPaletteManager.palette.foreground)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding()
                 }
