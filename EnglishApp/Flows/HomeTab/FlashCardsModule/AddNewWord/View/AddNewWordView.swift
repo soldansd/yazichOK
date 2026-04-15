@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AddNewWordView: View {
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel: AddWordViewModel
     
     init(groupID: UUID) {
@@ -18,7 +19,7 @@ struct AddNewWordView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             ScrollView {
@@ -76,7 +77,7 @@ struct AddNewWordView: View {
                             .font(.headline)
                             .padding()
                             .frame(maxWidth: .infinity)
-                            .background(viewModel.isValid ? Color.darkBlue : Color.gray)
+                            .background(viewModel.isValid ? colorPaletteManager.palette.primary : Color.gray)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     .disabled(!viewModel.isValid || viewModel.isLoading)
@@ -102,7 +103,7 @@ struct AddNewWordView: View {
                 Button("Save") {
                     saveWord()
                 }
-                .foregroundStyle(.darkBlue)
+                .foregroundStyle(colorPaletteManager.palette.primary)
                 .disabled(!viewModel.isValid || viewModel.isLoading)
             }
         }

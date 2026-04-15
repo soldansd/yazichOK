@@ -9,13 +9,14 @@ import SwiftUI
 
 struct ListeningPracticeView: View {
     @EnvironmentObject var learnCoordinator: LearnCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel = ListeningPracticeViewModel()
     @StateObject private var audioPlayer = AudioPlayerManager.shared
 
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             ScrollView {

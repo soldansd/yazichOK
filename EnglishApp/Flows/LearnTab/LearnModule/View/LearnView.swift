@@ -10,12 +10,13 @@ import SwiftUI
 struct LearnView: View {
     @StateObject private var learnCoordinator = LearnCoordinator()
     @StateObject private var authManager = MockAuthManager.shared
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
 
     var body: some View {
         NavigationStack(path: $learnCoordinator.path) {
             ZStack {
                 Rectangle()
-                    .fill(.appBackground)
+                    .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
@@ -26,7 +27,7 @@ struct LearnView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 44, height: 44)
-                            .foregroundStyle(.darkBlue)
+                            .foregroundStyle(colorPaletteManager.palette.primary)
 
                         VStack(alignment: .leading, spacing: 2) {
                             if let user = authManager.currentUser {
@@ -51,7 +52,7 @@ struct LearnView: View {
                             // Future: Handle notifications
                         } label: {
                             Image(systemName: "bell.fill")
-                                .foregroundStyle(.darkBlue)
+                                .foregroundStyle(colorPaletteManager.palette.primary)
                         }
                     }
                     .padding()

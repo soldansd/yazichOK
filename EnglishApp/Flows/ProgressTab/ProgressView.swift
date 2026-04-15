@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct ProgressTabView: View {
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
+    
     var body: some View {
         NavigationStack {
             ZStack {
                 Rectangle()
-                    .fill(.appBackground)
+                    .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
 
                 VStack {
@@ -20,7 +22,7 @@ struct ProgressTabView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 80, height: 80)
-                        .foregroundStyle(.darkBlue)
+                        .foregroundStyle(colorPaletteManager.palette.primary)
                         .padding()
 
                     Text("Progress")
@@ -34,9 +36,9 @@ struct ProgressTabView: View {
 
                     Text("Coming soon")
                         .font(.headline)
-                        .foregroundStyle(.darkBlue)
+                        .foregroundStyle(colorPaletteManager.palette.primary)
                         .padding()
-                        .background(.pastelBlue)
+                        .background(colorPaletteManager.palette.secondary)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
 
                     Spacer()

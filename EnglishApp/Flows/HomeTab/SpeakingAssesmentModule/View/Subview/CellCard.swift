@@ -14,6 +14,7 @@ struct CellCard<Content: View>: View {
     let spacing: CGFloat
     let cornerRadius: CGFloat
     let content: Content
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     init(
         alignment: HorizontalAlignment = .center,
@@ -35,7 +36,7 @@ struct CellCard<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: frameAlignment)
         .padding()
-        .background(.appForeground)
+        .background(colorPaletteManager.palette.foreground)
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius))
     }
 }

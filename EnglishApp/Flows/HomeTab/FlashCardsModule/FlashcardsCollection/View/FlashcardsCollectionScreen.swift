@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FlashcardsCollectionScreen: View {
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel: FlashcardsCollectionViewModel
 
     private let modeItems = [
@@ -22,7 +23,7 @@ struct FlashcardsCollectionScreen: View {
 
     var body: some View {
         ZStack {
-            Rectangle().fill(.appBackground).ignoresSafeArea()
+            Rectangle().fill(colorPaletteManager.palette.background).ignoresSafeArea()
             if viewModel.isLoading {
                 ProgressView("Loading group...")
             } else if let error = viewModel.errorMessage {

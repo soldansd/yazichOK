@@ -10,6 +10,7 @@ import SwiftUI
 struct ChatView: View {
     
     @StateObject private var viewModel = ChatViewModel()
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -57,13 +58,14 @@ struct ChatView: View {
             .shadow(color: .black.opacity(0.15), radius: 15)
             .padding(.bottom)
         }
-        .background(Color.appBackground)
+        .background(colorPaletteManager.palette.background)
     }
 }
 
 private struct MessageRowView: View {
     
     let message: ChatMessage
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         HStack(alignment: .top) {
@@ -71,7 +73,7 @@ private struct MessageRowView: View {
                 Image(systemName: "apple.intelligence")
                     .imageScale(.large)
                     .padding(4)
-                    .background(.appForeground)
+                    .background(colorPaletteManager.palette.foreground)
                     .clipShape(Circle())
                 
                 bubble
@@ -99,7 +101,7 @@ private struct MessageRowView: View {
         .padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(message.role == .assistant ? .appForeground : Color.pastelCyan)
+                .fill(message.role == .assistant ? colorPaletteManager.palette.foreground : Color.pastelCyan)
         )
     }
 }

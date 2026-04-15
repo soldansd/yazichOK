@@ -12,11 +12,12 @@ struct ArticleView: View {
     
     @StateObject var articleVM: ArticleViewModel
     @EnvironmentObject private var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
             
             if let article = articleVM.article {
@@ -48,8 +49,8 @@ struct ArticleView: View {
                         Text("Article analysis")
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(.darkBlue)
-                            .foregroundStyle(.appForeground)
+                            .background(colorPaletteManager.palette.primary)
+                            .foregroundStyle(colorPaletteManager.palette.foreground)
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                             .padding()
                         

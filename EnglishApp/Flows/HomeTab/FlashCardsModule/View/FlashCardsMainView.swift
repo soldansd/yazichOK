@@ -9,12 +9,13 @@ import SwiftUI
 
 struct FlashCardsMainView: View {
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel = FlashCardsViewModel()
 
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             VStack {

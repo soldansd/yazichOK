@@ -9,12 +9,13 @@ import SwiftUI
 
 struct GrammarTopicsView: View {
     @EnvironmentObject var learnCoordinator: LearnCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel = GrammarTopicsViewModel()
 
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             if viewModel.isLoading {

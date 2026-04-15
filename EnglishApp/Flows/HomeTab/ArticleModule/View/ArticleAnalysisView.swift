@@ -11,11 +11,12 @@ struct ArticleAnalysisView: View {
     
     let article: Article
     @EnvironmentObject private var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
             
             ScrollView {
@@ -46,7 +47,7 @@ struct ArticleAnalysisView: View {
                     HStack {
                         Text(wordRule.word)
                             .font(.title3)
-                            .foregroundStyle(.darkBlue)
+                            .foregroundStyle(colorPaletteManager.palette.primary)
                             .bold()
                         
                         Spacer()
@@ -88,7 +89,7 @@ struct ArticleAnalysisView: View {
                     Text(rule.example)
                         .frame(maxWidth: .infinity)
                         .padding(4)
-                        .background(.pastelBlue)
+                        .background(colorPaletteManager.palette.secondary)
                         .clipShape(RoundedRectangle(cornerRadius: 4))
                         .font(.footnote)
                     

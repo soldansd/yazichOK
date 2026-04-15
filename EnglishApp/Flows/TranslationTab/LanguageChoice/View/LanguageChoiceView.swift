@@ -12,6 +12,7 @@ struct LanguageChoiceView: View {
     @Binding var selectedLanguage: Locale.Language
     @State private var vm = LanguageChoiceViewModel()
     @Environment(\.dismiss) var dismiss
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         List(vm.availableLanguages, id: \.self) { language in
@@ -20,7 +21,7 @@ struct LanguageChoiceView: View {
             Text(language.localizedLanguageName() ?? "")
                 .lineLimit(1)
                 .font(.title2)
-                .foregroundStyle(isSelected ? .darkBlue : .primary)
+                .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 8)
                 .contentShape(Rectangle())
@@ -32,7 +33,7 @@ struct LanguageChoiceView: View {
                     if isSelected {
                         Image(systemName: "checkmark")
                             .imageScale(.large)
-                            .foregroundStyle(.darkBlue)
+                            .foregroundStyle(colorPaletteManager.palette.primary)
                     }
                 }
         }

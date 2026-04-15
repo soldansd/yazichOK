@@ -51,7 +51,7 @@ struct HomeView: View {
                                 homeCoordinator.push(.articlesPreview)
                             } label: {
                                 Text("See all")
-                                    .foregroundStyle(.darkBlue)
+                                    .foregroundStyle(colorPaletteManager.palette.primary)
                                     .bold()
                             }
                         }

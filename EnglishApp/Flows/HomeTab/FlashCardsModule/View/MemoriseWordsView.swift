@@ -11,6 +11,7 @@ import AVFoundation
 struct MemoriseWordsView: View {
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel: MemoriseViewModel
     @State private var cardRotation: Double = 0
     @State private var showBack: Bool = false
@@ -24,7 +25,7 @@ struct MemoriseWordsView: View {
 
     var body: some View {
         ZStack {
-            Rectangle().fill(.appBackground).ignoresSafeArea()
+            Rectangle().fill(colorPaletteManager.palette.background).ignoresSafeArea()
 
             if viewModel.isLoading {
                 ProgressView("Loading review words...")
@@ -69,7 +70,7 @@ struct MemoriseWordsView: View {
                                 .fill(.gray.opacity(0.2))
                                 .frame(height: 4)
                             Rectangle()
-                                .fill(.darkBlue)
+                                .fill(colorPaletteManager.palette.primary)
                                 .frame(width: geometry.size.width * CGFloat(Double(viewModel.currentIndex)/Double(max(viewModel.words.count - 1,1))), height: 4)
                         }
                     }
@@ -135,7 +136,7 @@ struct MemoriseWordsView: View {
             // Timer bar
             HStack(spacing: 32) {
                 HStack(spacing: 8) {
-                    Image(systemName: "clock.fill").foregroundStyle(.darkBlue)
+                    Image(systemName: "clock.fill").foregroundStyle(colorPaletteManager.palette.primary)
                     Text("Time: \(viewModel.formattedTime)").font(.caption)
                 }
             }
@@ -167,7 +168,7 @@ struct MemoriseWordsView: View {
                                 speak(word: card.word)
                             }) {
                                 Image(systemName: "speaker.wave.2.fill")
-                                    .foregroundColor(.darkBlue)
+                                    .foregroundColor(colorPaletteManager.palette.primary)
                                     .frame(width: 12, height: 12)
                                     .padding(16)
                                     .background(Color.white.opacity(0.7))

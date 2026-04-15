@@ -11,6 +11,7 @@ import Translation
 struct TranslatorView: View {
     
     @StateObject private var coordinator = TranslationCoordinator()
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @State private var vm = TranslatorViewModel()
     @FocusState private var isFocused: Bool
     @State private var languageSheet: LanguageSheet?
@@ -20,7 +21,7 @@ struct TranslatorView: View {
         NavigationStack(path: $coordinator.path) {
             ZStack {
                 Rectangle()
-                    .fill(.appBackground)
+                    .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
                 
                 VStack(spacing: 16) {
@@ -31,7 +32,7 @@ struct TranslatorView: View {
                         Spacer()
                     }
                     .padding()
-                    .background(.appForeground)
+                    .background(colorPaletteManager.palette.foreground)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .padding(.top, 16)
                     
@@ -155,7 +156,7 @@ struct TranslatorView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 20, height: 20)
-                        .foregroundStyle(.darkBlue)
+                        .foregroundStyle(colorPaletteManager.palette.primary)
                 }
             }
         }
@@ -177,7 +178,7 @@ struct TranslatorView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 20, height: 20)
-                    .foregroundStyle(.darkBlue)
+                    .foregroundStyle(colorPaletteManager.palette.primary)
             }
             .buttonStyle(.plain)
             .disabled(!vm.hasTargetText)
@@ -230,7 +231,7 @@ struct TranslatorView: View {
             //translateButton
         }
         .padding(4)
-        .background(.appForeground)
+        .background(colorPaletteManager.palette.foreground)
         .clipShape(RoundedRectangle(cornerRadius: 20))
     }
     
@@ -245,7 +246,7 @@ struct TranslatorView: View {
                 Text(vm.sourceLanguage.localizedLanguageName() ?? "")
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .foregroundStyle(.darkBlue)
+                    .foregroundStyle(colorPaletteManager.palette.primary)
                     .font(.title2)
                     .fontWeight(.medium)
                     .padding(.horizontal, 12)
@@ -260,7 +261,7 @@ struct TranslatorView: View {
             } label: {
                 Image(systemName: "repeat")
                     .frame(width: 32, height: 32)
-                    .foregroundStyle(.darkBlue)
+                    .foregroundStyle(colorPaletteManager.palette.primary)
             }
             .buttonStyle(.plain)
             
@@ -272,7 +273,7 @@ struct TranslatorView: View {
                 Text(vm.targetLanguage.localizedLanguageName() ?? "")
                     .lineLimit(1)
                     .truncationMode(.tail)
-                    .foregroundStyle(.darkBlue)
+                    .foregroundStyle(colorPaletteManager.palette.primary)
                     .font(.title2)
                     .fontWeight(.medium)
                     .padding(.horizontal, 12)
@@ -291,12 +292,12 @@ struct TranslatorView: View {
             vm.triggerTranslation()
         } label: {
             Text("Translate")
-                .foregroundStyle(.appForeground)
+                .foregroundStyle(colorPaletteManager.palette.foreground)
                 .bold()
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
-                .background(.darkBlue)
+                .background(colorPaletteManager.palette.primary)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
         }
         .disabled(!vm.canTranslate)

@@ -12,6 +12,7 @@ struct SpeakingTopicsView: View {
     
     @StateObject private var topicsVM = TopicsViewModel()
     @EnvironmentObject private var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     private let columns = [
         GridItem(.flexible(), spacing: 8),
@@ -21,7 +22,7 @@ struct SpeakingTopicsView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
             
             if topicsVM.topics.isEmpty {

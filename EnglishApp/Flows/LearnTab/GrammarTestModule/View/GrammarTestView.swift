@@ -9,6 +9,7 @@ import SwiftUI
 
 struct GrammarTestView: View {
     @EnvironmentObject var learnCoordinator: LearnCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var viewModel: GrammarTestViewModel
     @State private var showingSummary = false
 
@@ -19,7 +20,7 @@ struct GrammarTestView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             if showingSummary {
@@ -74,7 +75,7 @@ struct GrammarTestView: View {
                                             .foregroundStyle(.white)
                                             .frame(maxWidth: .infinity)
                                             .padding()
-                                            .background(viewModel.canCheckAnswer ? .darkBlue : .gray)
+                                            .background(viewModel.canCheckAnswer ? colorPaletteManager.palette.primary : .gray)
                                             .clipShape(RoundedRectangle(cornerRadius: 12))
                                     }
                                     .disabled(!viewModel.canCheckAnswer)

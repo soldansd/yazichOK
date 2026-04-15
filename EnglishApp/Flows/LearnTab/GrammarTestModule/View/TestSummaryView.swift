@@ -13,6 +13,7 @@ struct TestSummaryView: View {
     let incorrectAnswers: Int
     let totalQuestions: Int
     let onClose: () -> Void
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
 
     private var scorePercentage: Int {
         guard totalQuestions > 0 else { return 0 }
@@ -57,7 +58,7 @@ struct TestSummaryView: View {
                 // Score percentage
                 Text("\(scorePercentage)%")
                     .font(.system(size: 48, weight: .bold))
-                    .foregroundStyle(.darkBlue)
+                    .foregroundStyle(colorPaletteManager.palette.primary)
 
                 Divider()
 
@@ -113,7 +114,7 @@ struct TestSummaryView: View {
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(.darkBlue)
+                    .background(colorPaletteManager.palette.primary)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .padding(.horizontal)
@@ -125,7 +126,7 @@ struct TestSummaryView: View {
 #Preview {
     ZStack {
         Rectangle()
-            .fill(.appBackground)
+            .fill(.blue)
             .ignoresSafeArea()
 
         TestSummaryView(

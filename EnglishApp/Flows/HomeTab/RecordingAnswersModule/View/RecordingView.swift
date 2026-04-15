@@ -12,6 +12,7 @@ struct RecordingView: View {
     
     @StateObject var recordingVM: RecordingViewModel
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         ZStack {
@@ -85,7 +86,7 @@ struct RecordingView: View {
     private var sound: some View {
         Circle()
             .frame(width: 50, height: 50)
-            .foregroundStyle(.pastelBlue)
+            .foregroundStyle(colorPaletteManager.palette.secondary)
             .overlay {
                 LottieView(animation: .named("sound"))
                     .playbackMode(
@@ -108,7 +109,7 @@ struct RecordingView: View {
     private var circleTimer: some View {
         ProgressCircleBar(
             progress: $recordingVM.progress,
-            color: .darkBlue
+            color: colorPaletteManager.palette.primary
         )
         .frame(width: 60, height: 60)
         .overlay {
@@ -167,7 +168,7 @@ struct RecordingView: View {
     private var pauseFill: some View {
         Circle()
             .frame(width: 54, height: 54)
-            .foregroundStyle(.darkBlue)
+            .foregroundStyle(colorPaletteManager.palette.primary)
             .overlay {
                 Image(systemName: "pause.fill")
                     .resizable()
@@ -180,7 +181,7 @@ struct RecordingView: View {
     private var microphoneFill: some View {
         Circle()
             .frame(width: 52, height: 52)
-            .foregroundStyle(recordingVM.elapsedTime >= recordingVM.maxDuration ? .gray : .darkBlue)
+            .foregroundStyle(recordingVM.elapsedTime >= recordingVM.maxDuration ? .gray : colorPaletteManager.palette.primary)
             .overlay {
                 Image(systemName: "microphone.fill")
                     .resizable()

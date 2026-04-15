@@ -10,6 +10,7 @@ import Lottie
 
 struct AddNewWordsGroupView: View {
     @EnvironmentObject var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     @StateObject private var wordsVM = AddNewWordsGroupViewModel()
     @FocusState private var isTextFieldFocused: Bool
 
@@ -18,7 +19,7 @@ struct AddNewWordsGroupView: View {
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
 
             ScrollView {
@@ -32,7 +33,7 @@ struct AddNewWordsGroupView: View {
                         TextField("Enter group name", text: $wordsVM.wordsGroup.name)
                             .textFieldStyle(.plain)
                             .padding(.vertical, 8)
-                            .background(.appForeground)
+                            .background(colorPaletteManager.palette.foreground)
                             .focused($isTextFieldFocused)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
@@ -64,7 +65,7 @@ struct AddNewWordsGroupView: View {
                     .disabled(!validInput || wordsVM.isUploading)
                 }
                 .padding(8)
-                .background(.appForeground)
+                .background(colorPaletteManager.palette.foreground)
                 .clipShape(RoundedRectangle(cornerRadius: 32))
                 .padding(.horizontal, 8)
                 .containerShape(

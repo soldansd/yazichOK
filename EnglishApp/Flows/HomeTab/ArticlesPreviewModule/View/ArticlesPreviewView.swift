@@ -11,11 +11,12 @@ struct ArticlesPreviewView: View {
     
     @StateObject private var articlesVM = ArticlePreviewViewModel()
     @EnvironmentObject private var coordinator: HomeCoordinator
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         ZStack {
             Rectangle()
-                .fill(.appBackground)
+                .fill(colorPaletteManager.palette.background)
                 .ignoresSafeArea()
             
             ScrollView {

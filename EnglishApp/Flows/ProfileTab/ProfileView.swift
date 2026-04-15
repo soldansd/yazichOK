@@ -9,12 +9,13 @@ import SwiftUI
 
 struct ProfileView: View {
     @StateObject private var authManager = MockAuthManager.shared
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Rectangle()
-                    .fill(.appBackground)
+                    .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
 
                 VStack(spacing: 24) {
@@ -22,7 +23,7 @@ struct ProfileView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 100, height: 100)
-                        .foregroundStyle(.darkBlue)
+                        .foregroundStyle(colorPaletteManager.palette.primary)
                         .padding()
 
                     if let user = authManager.currentUser {
@@ -81,7 +82,7 @@ struct ProfileView: View {
     private func settingRow(icon: String, title: String) -> some View {
         HStack {
             Image(systemName: icon)
-                .foregroundStyle(.darkBlue)
+                .foregroundStyle(colorPaletteManager.palette.primary)
                 .frame(width: 24)
                 .padding(.leading)
 
