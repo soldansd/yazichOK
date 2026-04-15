@@ -18,16 +18,16 @@ struct ProfileView: View {
                     .fill(colorPaletteManager.palette.background)
                     .ignoresSafeArea()
 
-                VStack(spacing: 24) {
-                    Image(systemName: "person.circle.fill")
+                VStack(spacing: ProfileUI.Spacing.large) {
+                    Image(systemName: ProfileUI.Symbol.avatar)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 100, height: 100)
+                        .frame(width: ProfileUI.Size.avatar, height: ProfileUI.Size.avatar)
                         .foregroundStyle(colorPaletteManager.palette.primary)
                         .padding()
 
                     if let user = authManager.currentUser {
-                        VStack(spacing: 8) {
+                        VStack(spacing: ProfileUI.Spacing.xSmall) {
                             Text(user.fullName)
                                 .font(.title2)
                                 .bold()
@@ -38,89 +38,45 @@ struct ProfileView: View {
                         }
                     }
 
-                    Text("Manage your account and settings")
+                    Text(ProfileUI.Text.manageAccount)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
-                        .padding(.bottom, 16)
+                        .padding(.bottom, ProfileUI.Spacing.medium)
 
-                    // Settings sections
                     VStack(spacing: 0) {
-                        
-                        Picker(selection: Binding(
-                            get: { colorPaletteManager.currentType },
-                            set: { colorPaletteManager.setTypeWithAnimation($0) }
-                        )) {
-                            ForEach(PaletteType.allCases, id: \.self) { type in
-                                Label {
-                                    Text(type.rawValue)
-                                } icon: {
-                                    SegmentedColorCircle(colors: [type.palette.secondary, type.palette.primary])
-                                        .frame(width: 18, height: 18)
-                                }
-                                .tag(type)
-                            }
-                        } label: {
-                            settingRow(icon: "swatchpalette.fill", title: "App color palette", showChevron: false)
-                        }
-                        .tint(.primary)
-                        .pickerStyle(.navigationLink)
-                        .padding(.trailing)
-                        
-                        Divider().padding(.leading, 60)
-                        settingRow(icon: "person.fill", title: "Account Settings")
-                        Divider().padding(.leading, 60)
-                        settingRow(icon: "bell.fill", title: "Notifications")
-                        Divider().padding(.leading, 60)
-                        settingRow(icon: "lock.fill", title: "Privacy")
-                        Divider().padding(.leading, 60)
-                        settingRow(icon: "questionmark.circle.fill", title: "Help & Support")
+                        ProfileThemePickerRow()
+                        Divider().padding(.leading, ProfileUI.Layout.dividerLeadingInset)
+                        ProfileSettingRow(icon: ProfileUI.Symbol.account, title: ProfileUI.Text.accountSettings)
+                        Divider().padding(.leading, ProfileUI.Layout.dividerLeadingInset)
+                        ProfileSettingRow(icon: ProfileUI.Symbol.notifications, title: ProfileUI.Text.notifications)
+                        Divider().padding(.leading, ProfileUI.Layout.dividerLeadingInset)
+                        ProfileSettingRow(icon: ProfileUI.Symbol.privacy, title: ProfileUI.Text.privacy)
+                        Divider().padding(.leading, ProfileUI.Layout.dividerLeadingInset)
+                        ProfileSettingRow(icon: ProfileUI.Symbol.help, title: ProfileUI.Text.helpSupport)
                     }
                     .background(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: ProfileUI.Radius.card))
                     .padding(.horizontal)
 
-                    // Sign Out button
                     Button {
                         authManager.signOut()
                     } label: {
-                        Text("Sign Out")
+                        Text(ProfileUI.Text.signOut)
                             .font(.headline)
                             .foregroundStyle(.red)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.white)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .clipShape(RoundedRectangle(cornerRadius: ProfileUI.Radius.card))
                     }
                     .padding(.horizontal)
 
                     Spacer()
                 }
-                .padding(.top, 32)
+                .padding(.top, ProfileUI.Spacing.topInset)
             }
         }
-    }
-
-    private func settingRow(icon: String, title: String, showChevron: Bool = true) -> some View {
-        HStack {
-            Image(systemName: icon)
-                .foregroundStyle(colorPaletteManager.palette.primary)
-                .frame(width: 24)
-                .padding(.leading)
-
-            Text(title)
-                .foregroundStyle(.primary)
-                .padding(.vertical, 16)
-
-            Spacer()
-            
-            if showChevron {
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
-            }
-        }
-        .padding(.trailing)
     }
 }
 
