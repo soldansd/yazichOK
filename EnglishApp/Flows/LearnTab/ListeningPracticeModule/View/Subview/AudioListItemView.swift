@@ -15,7 +15,11 @@ struct AudioListItemView: View {
     var body: some View {
         HStack(spacing: ListeningPracticeUI.Spacing.large) {
             Image(systemName: ListeningPracticeUI.Symbol.speaker)
-                .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .gray)
+                .foregroundStyle(
+                    isSelected
+                        ? colorPaletteManager.palette.primary
+                        : colorPaletteManager.palette.secondary
+                )
                 .frame(width: ListeningPracticeUI.Size.speakerIconWidth)
 
             VStack(alignment: .leading, spacing: ListeningPracticeUI.Spacing.xSmall) {
@@ -32,7 +36,7 @@ struct AudioListItemView: View {
 
             if audio.isLocked {
                 Image(systemName: ListeningPracticeUI.Symbol.lock)
-                    .foregroundStyle(.gray)
+                    .foregroundStyle(colorPaletteManager.palette.secondary)
                     .font(.caption)
             }
         }

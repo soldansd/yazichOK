@@ -55,7 +55,7 @@ struct ProfileView: View {
                         Divider().padding(.leading, ProfileUI.Layout.dividerLeadingInset)
                         ProfileSettingRow(icon: ProfileUI.Symbol.help, title: ProfileUI.Text.helpSupport)
                     }
-                    .background(.white)
+                    .background(colorPaletteManager.palette.foreground)
                     .clipShape(RoundedRectangle(cornerRadius: ProfileUI.Radius.card))
                     .padding(.horizontal)
 
@@ -67,7 +67,7 @@ struct ProfileView: View {
                             .foregroundStyle(.red)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(.white)
+                            .background(colorPaletteManager.palette.foreground)
                             .clipShape(RoundedRectangle(cornerRadius: ProfileUI.Radius.card))
                     }
                     .padding(.horizontal)

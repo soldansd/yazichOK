@@ -10,6 +10,7 @@ import SwiftUI
 struct LearnOptionRow: View {
     let title: String
     let action: () -> Void
+    @Environment(ColorPaletteManager.self) private var colorPaletteManager
     
     var body: some View {
         Button(action: action) {
@@ -25,7 +26,7 @@ struct LearnOptionRow: View {
                     .font(.caption)
             }
             .padding()
-            .background(.white)
+            .background(colorPaletteManager.palette.foreground)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

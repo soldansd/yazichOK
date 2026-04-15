@@ -75,7 +75,7 @@ struct LearnView: View {
                         Divider()
                             .padding(.leading, LearnUI.Spacing.dividerInset)
                     }
-                    .background(.white)
+                    .background(colorPaletteManager.palette.foreground)
                     .clipShape(RoundedRectangle(cornerRadius: 0))
 
                     Spacer()
