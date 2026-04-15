@@ -20,48 +20,33 @@ struct ListeningPracticeView: View {
                 .ignoresSafeArea()
 
             ScrollView {
-                VStack(spacing: 20) {
-                    // Progress indicator
+                VStack(spacing: ListeningPracticeUI.Spacing.section) {
                     progressSection
-
-                    // Audio Player Card
-                    AudioPlayerCard(
-                        audioPlayer: audioPlayer,
-                        currentSubtitle: viewModel.currentSubtitle,
-                        isTranscribingSubtitles: viewModel.isTranscribingSubtitles,
-                        onPlayPause: {
-                            viewModel.togglePlayPause()
-                        },
-                        onSeekBackward: {
-                            viewModel.seekBackward()
-                        },
-                        onSeekForward: {
-                            viewModel.seekForward()
-                        },
-                        formatTime: { time in
-                            viewModel.formatTime(time)
-                        }
-                    )
-                    .padding(.horizontal)
+                    playerCardSection
                     
                     if let transcriptionError = viewModel.transcriptionError {
-                        Text(transcriptionError)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
+                        TranscriptionErrorBanner(text: transcriptionError)
                             .padding(.horizontal)
                     }
 
-                    // Up Next section
                     if !viewModel.upcomingAudio.isEmpty {
-                        upNextSection
+                        UpNextSectionView(
+                            upcomingAudio: viewModel.upcomingAudio,
+                            currentAudioID: viewModel.currentAudio?.id,
+                            onSelectAudio: { audio in
+                                if !audio.isLocked {
+                                    viewModel.selectAudio(audio)
+                                }
+                            }
+                        )
                     }
                 }
                 .padding(.top)
-                .padding(.bottom, 32)
+                .padding(.bottom, ListeningPracticeUI.Spacing.listBottomPadding)
             }
             .scrollIndicators(.hidden)
         }
-        .navigationTitle("Listening Practice")
+        .navigationTitle(ListeningPracticeUI.Text.screenTitle)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {
             audioPlayer.pause()
@@ -70,64 +55,44 @@ struct ListeningPracticeView: View {
     }
 
     private var progressSection: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: ListeningPracticeUI.Spacing.small) {
             HStack {
-                Text("Progress")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Text(ListeningPracticeUI.Text.progress)
+                    .listeningSecondaryText(font: .subheadline)
 
                 Spacer()
 
                 Text("\(viewModel.getCompletedCount())/\(viewModel.getTotalCount())")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .listeningSecondaryText(font: .subheadline)
             }
-
-            // Progress bar
-            GeometryReader { geometry in
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(.gray.opacity(0.2))
-                        .frame(height: 6)
-
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(colorPaletteManager.palette.primary)
-                        .frame(
-                            width: geometry.size.width * (Double(viewModel.getCompletedCount()) / Double(viewModel.getTotalCount())),
-                            height: 6
-                        )
-                }
-            }
-            .frame(height: 6)
+            
+            ListeningProgressBar(
+                progress: Double(viewModel.getCompletedCount()) / Double(max(viewModel.getTotalCount(), 1)),
+                tint: colorPaletteManager.palette.primary
+            )
         }
         .padding(.horizontal)
     }
-
-    private var upNextSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Up Next")
-                .font(.headline)
-                .padding(.horizontal)
-
-            VStack(spacing: 8) {
-                ForEach(viewModel.upcomingAudio) { audio in
-                    Button {
-                        if !audio.isLocked {
-                            viewModel.selectAudio(audio)
-                        }
-                    } label: {
-                        AudioListItemView(
-                            audio: audio,
-                            isSelected: viewModel.currentAudio?.id == audio.id
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(audio.isLocked)
-                    .opacity(audio.isLocked ? 0.6 : 1.0)
-                }
+    
+    private var playerCardSection: some View {
+        AudioPlayerCard(
+            audioPlayer: audioPlayer,
+            currentSubtitle: viewModel.currentSubtitle,
+            isTranscribingSubtitles: viewModel.isTranscribingSubtitles,
+            onPlayPause: {
+                viewModel.togglePlayPause()
+            },
+            onSeekBackward: {
+                viewModel.seekBackward()
+            },
+            onSeekForward: {
+                viewModel.seekForward()
+            },
+            formatTime: { time in
+                viewModel.formatTime(time)
             }
-            .padding(.horizontal)
-        }
+        )
+        .padding(.horizontal)
     }
 }
 

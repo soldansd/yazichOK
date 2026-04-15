@@ -13,14 +13,12 @@ struct AudioListItemView: View {
     let isSelected: Bool
 
     var body: some View {
-        HStack(spacing: 16) {
-            // Volume/Speaker icon
-            Image(systemName: "speaker.wave.2.fill")
+        HStack(spacing: ListeningPracticeUI.Spacing.large) {
+            Image(systemName: ListeningPracticeUI.Symbol.speaker)
                 .foregroundStyle(isSelected ? colorPaletteManager.palette.primary : .gray)
-                .frame(width: 24)
+                .frame(width: ListeningPracticeUI.Size.speakerIconWidth)
 
-            // Title and duration
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: ListeningPracticeUI.Spacing.xSmall) {
                 Text(audio.title)
                     .font(.body)
                     .foregroundStyle(.primary)
@@ -32,21 +30,24 @@ struct AudioListItemView: View {
 
             Spacer()
 
-            // Lock icon if locked
             if audio.isLocked {
-                Image(systemName: "lock.fill")
+                Image(systemName: ListeningPracticeUI.Symbol.lock)
                     .foregroundStyle(.gray)
                     .font(.caption)
             }
         }
         .padding()
-        .background(isSelected ? colorPaletteManager.palette.secondary.opacity(0.25) : colorPaletteManager.palette.foreground)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .background(
+            isSelected
+            ? colorPaletteManager.palette.secondary.opacity(ListeningPracticeUI.Opacity.selectedRowBackground)
+            : colorPaletteManager.palette.foreground
+        )
+        .clipShape(RoundedRectangle(cornerRadius: ListeningPracticeUI.Radius.row))
     }
 }
 
 #Preview {
-    VStack(spacing: 12) {
+    VStack(spacing: ListeningPracticeUI.Spacing.medium) {
         AudioListItemView(
             audio: AudioMaterial.mockAudioMaterials[0],
             isSelected: true
